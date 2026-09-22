@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  --primary: #00ACC5;
+  --primary-hover: #1B3C67;
+  --text: #555555;
+  --text-light: #888888;
+  --dark: #121212;
+  --border: #E5E7EB;
+  --bg-light: #F8F9FA;
+  --bg-white: #FFFFFF;
+}
+
+body {
+  font-family: 'Familjen Grotesk', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #222222;
+  background-color: #FFFFFF;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Familjen Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Section Subtitle Bullet style (Framek dot) */
+.section-bullet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: lowercase;
+  color: #111111;
+  letter-spacing: 0.05em;
+}
+.section-bullet::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #00ACC5;
+}
+
+/* Button style with chevron */
+.btn-framek {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #111111;
+  text-transform: lowercase;
+  transition: all 0.2s ease;
+  padding: 0.4rem 0.8rem;
+  border-radius: 9999px;
+  background-color: #F3F4F6;
+}
+.btn-framek:hover {
+  background-color: #00ACC5;
+  color: #FFFFFF;
+}
+.btn-framek:hover svg {
+  transform: translateX(3px);
+}
+
+.btn-framek-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: #00ACC5;
+  padding: 0.65rem 1.4rem;
+  border-radius: 9999px;
+  transition: all 0.25s ease;
+}
+.btn-framek-primary:hover {
+  background-color: #1B3C67;
+  transform: translateY(-1px);
+}
+
+/* Service & Project hover video effect */
+.hover-video-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+}
+.hover-video-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.12);
+}
+
+/* Continuous Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 24s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}

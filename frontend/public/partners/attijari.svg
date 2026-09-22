@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60" fill="none">
+  <polygon points="12,30 26,16 40,30 26,44" fill="#F58220"/>
+  <polygon points="26,22 34,30 26,38 18,30" fill="#FFFFFF"/>
+  <text x="48" y="28" font-family="system-ui, sans-serif" font-weight="800" font-size="14" fill="#231F20">Attijariwafa</text>
+  <text x="48" y="43" font-family="system-ui, sans-serif" font-weight="600" font-size="13" fill="#F58220">bank</text>
+</svg>

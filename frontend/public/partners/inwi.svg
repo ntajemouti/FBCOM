@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 60" fill="none">
+  <circle cx="25" cy="30" r="16" fill="#8B1874"/>
+  <circle cx="25" cy="30" r="8" fill="#E90074"/>
+  <circle cx="25" cy="30" r="4" fill="#FFFFFF"/>
+  <text x="48" y="38" font-family="system-ui, sans-serif" font-weight="900" font-size="28" fill="#8B1874" letter-spacing="-0.5">inwi</text>
+</svg>

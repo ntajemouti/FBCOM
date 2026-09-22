@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60" fill="none">
+  <path d="M12 35L24 16L36 35H30L24 24L18 35H12Z" fill="#C5182D"/>
+  <circle cx="24" cy="20" r="2.5" fill="#D4AF37"/>
+  <text x="44" y="27" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#C5182D">royal air maroc</text>
+  <text x="44" y="41" font-family="system-ui, sans-serif" font-weight="600" font-size="10" fill="#64748B">الخطوط الملكية المغربية</text>
+</svg>
