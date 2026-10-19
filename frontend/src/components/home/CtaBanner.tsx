@@ -49,10 +49,10 @@ export default function CtaBanner() {
         </div>
 
         <Link
-          href="/devis"
+          href="/contact"
           className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#00ACC5] hover:bg-[#1B3C67] text-white font-bold text-sm uppercase tracking-wider transition-all shadow-xl group"
         >
-          <span>Obtenir une proposition chiffrée</span>
+          <span>Prendre contact avec nous</span>
           <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
         </Link>
       </div>

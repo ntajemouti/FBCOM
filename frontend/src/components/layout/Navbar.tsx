@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { ChevronRight, Menu, X, ShieldCheck } from 'lucide-react';
+import { ChevronRight, Menu, X } from 'lucide-react';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -78,18 +78,10 @@ export default function Navbar() {
           {/* Right Action Buttons */}
           <div className="hidden lg:flex items-center gap-4">
             <Link
-              href="/admin/login"
-              className="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/20 transition-colors"
+              href="/contact"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#00ACC5] hover:bg-[#1B3C67] text-white text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-md group"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-[#00ACC5]" />
-              Admin
-            </Link>
-
-            <Link
-              href="/devis"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#00ACC5] hover:bg-[#1B3C67] text-white text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-md group"
-            >
-              <span>Demander un devis</span>
+              <span>Contactez-nous</span>
               <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
@@ -97,10 +89,10 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <div className="lg:hidden flex items-center gap-3">
             <Link
-              href="/devis"
+              href="/contact"
               className="text-xs px-3 py-1.5 rounded-full bg-[#00ACC5] text-white font-bold"
             >
-              Devis
+              Contact
             </Link>
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -130,18 +122,11 @@ export default function Navbar() {
           </div>
           <div className="pt-4 border-t border-white/10 flex flex-col gap-2">
             <Link
-              href="/devis"
+              href="/contact"
               onClick={() => setMobileOpen(false)}
               className="w-full text-center py-3 rounded-full bg-[#00ACC5] text-white font-bold text-sm"
             >
-              Demander un devis
-            </Link>
-            <Link
-              href="/admin/login"
-              onClick={() => setMobileOpen(false)}
-              className="w-full text-center py-2 text-xs text-slate-400"
-            >
-              Portail Administration
+              Contactez-nous
             </Link>
           </div>
         </div>

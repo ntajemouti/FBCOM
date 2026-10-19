@@ -58,8 +58,8 @@ export default function AProposPage() {
         </div>
 
         <div className="text-center pt-4">
-          <Link href="/devis" className="btn-framek-primary">
-            <span>Démarrer un projet avec FBCOM</span>
+          <Link href="/contact" className="btn-framek-primary">
+            <span>Contacter l’agence FBCOM</span>
             <ChevronRight className="w-4 h-4" />
           </Link>
         </div>

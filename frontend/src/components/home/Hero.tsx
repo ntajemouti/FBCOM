@@ -202,11 +202,11 @@ export default function Hero() {
             {/* Boutons d'action */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
-                href="/devis"
+                href="/contact"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-[#00ACC5] hover:bg-[#1B3C67] text-white font-bold text-sm tracking-wide transition-all duration-300 shadow-[0_0_25px_rgba(0,172,197,0.4)] hover:scale-105 group"
               >
                 <Sparkles className="w-4 h-4" />
-                <span>Demander un devis gratuit</span>
+                <span>Contacter l’agence</span>
                 <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
 

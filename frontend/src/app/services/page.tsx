@@ -62,10 +62,10 @@ export default async function ServicesPage() {
                   </div>
 
                   <Link
-                    href="/devis"
+                    href="/contact"
                     className="btn-framek-primary"
                   >
-                    <span>Demander un devis pour {service.title}</span>
+                    <span>Nous contacter pour {service.title}</span>
                     <ChevronRight className="w-4 h-4" />
                   </Link>
                 </div>

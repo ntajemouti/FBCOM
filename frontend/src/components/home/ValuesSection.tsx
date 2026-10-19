@@ -43,8 +43,8 @@ export default function ValuesSection() {
             Nous sommes une agence de médias numériques axée sur les résultats et orientée client.
           </h2>
 
-          <Link href="/devis" className="btn-framek-primary shrink-0 self-start lg:self-auto">
-            <span>obtenir un devis</span>
+          <Link href="/contact" className="btn-framek-primary shrink-0 self-start lg:self-auto">
+            <span>Contactez-nous</span>
             <ChevronRight className="w-4 h-4" />
           </Link>
         </div>

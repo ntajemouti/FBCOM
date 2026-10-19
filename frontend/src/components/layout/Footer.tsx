@@ -107,10 +107,10 @@ export default function Footer() {
               </li>
               <li className="pt-2">
                 <Link
-                  href="/devis"
+                  href="/contact"
                   className="inline-flex items-center gap-1.5 text-xs text-[#00D2ED] hover:underline font-medium"
                 >
-                  Obtenir une proposition chiffrée
+                  Nous contacter directement
                   <ArrowRight className="w-3 h-3" />
                 </Link>
               </li>
@@ -125,7 +125,6 @@ export default function Footer() {
           <div className="flex items-center gap-6">
             <Link href="/contact" className="hover:text-slate-300 transition-colors">Mentions légales</Link>
             <Link href="/contact" className="hover:text-slate-300 transition-colors">Politique de confidentialité</Link>
-            <Link href="/admin/login" className="hover:text-slate-300 transition-colors">Accès Gestion</Link>
           </div>
         </div>
       </div>

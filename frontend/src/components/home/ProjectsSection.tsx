@@ -88,10 +88,10 @@ export default function ProjectsSection() {
           </div>
 
           <Link 
-            href="/devis" 
+            href="/contact" 
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#00ACC5] hover:bg-white text-white hover:text-black font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-[0_0_20px_rgba(0,172,197,0.4)]"
           >
-            <span>Démarrer un projet</span>
+            <span>Nous contacter</span>
             <ChevronRight className="w-4 h-4" />
           </Link>
         </div>

@@ -75,10 +75,10 @@ export default function EquipePage() {
 
         <div className="text-center">
           <Link
-            href="/devis"
+            href="/contact"
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#00D2ED] text-black font-semibold hover:bg-[#00B8D0] transition-all shadow-lg"
           >
-            <span>Confier votre projet à notre équipe</span>
+            <span>Échanger avec notre équipe</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
