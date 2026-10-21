@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { 
-  Play, ChevronRight, Sparkles, 
-  Video, Calendar, Award, X, CheckCircle2, Film
+  ChevronRight, Sparkles, 
+  Video, Calendar, Award, CheckCircle2, Film,
+  Volume2, VolumeX, Play
 } from 'lucide-react';
 import { api } from '@/lib/api';
 
@@ -42,7 +43,25 @@ const DEFAULT_REELS = [
 export default function Hero() {
   const [reels, setReels] = useState(DEFAULT_REELS);
   const [activeReelIndex, setActiveReelIndex] = useState(0);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+
+  // Touch swipe support for mobile & tablet
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [touchEndX, setTouchEndX] = useState<number | null>(null);
+
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  // 1. Auto-advance every 5 seconds in an infinite loop ONLY when sound is muted
+  // When sound is active (isMuted === false), auto-rotation is paused so the client can listen to the video
+  useEffect(() => {
+    if (!isMuted) return;
+
+    const timer = setInterval(() => {
+      setActiveReelIndex((prev) => (prev + 1) % reels.length);
+    }, 5000);
+
+    return () => clearInterval(timer);
+  }, [isMuted, reels.length]);
 
   // Allow dynamic hero video from settings if configured
   useEffect(() => {
@@ -69,7 +88,7 @@ export default function Hero() {
             return prev;
           });
         }
-      } catch (e) {
+      } catch {
         // use default reels
       }
     }
@@ -78,66 +97,148 @@ export default function Hero() {
 
   const currentReel = reels[activeReelIndex] || reels[0];
 
+  // 2. In-place Audio Toggle without opening any modal window
+  const toggleSound = () => {
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+
+    if (iframeRef.current && iframeRef.current.contentWindow) {
+      iframeRef.current.contentWindow.postMessage(
+        JSON.stringify({
+          event: 'command',
+          func: nextMuted ? 'mute' : 'unMute',
+          args: []
+        }),
+        '*'
+      );
+      if (!nextMuted) {
+        iframeRef.current.contentWindow.postMessage(
+          JSON.stringify({
+            event: 'command',
+            func: 'setVolume',
+            args: [100]
+          }),
+          '*'
+        );
+      }
+    }
+  };
+
+  // 3. Touch Swipe Handling (Swipe left/right with finger on mobile and tablet)
+  const minSwipeDistance = 50;
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchEndX(null);
+    setTouchStartX(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    setTouchEndX(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStartX || !touchEndX) return;
+    const distance = touchStartX - touchEndX;
+    if (distance > minSwipeDistance) {
+      // Swiped Left -> Next video
+      setActiveReelIndex((prev) => (prev + 1) % reels.length);
+    } else if (distance < -minSwipeDistance) {
+      // Swiped Right -> Previous video
+      setActiveReelIndex((prev) => (prev - 1 + reels.length) % reels.length);
+    }
+  };
+
   return (
     <>
       {/* ========================================================
-          1. CARROUSEL VIDÉO PLEIN ÉCRAN (Prend 100% du Carrousel)
+          1. CARROUSEL VIDÉO PLEIN ÉCRAN
+          - Format 100% adapté à tous les écrans (Mobile, Tablette, PC)
+          - Défilement automatique toutes les 5s en boucle infinie (si son coupé)
+          - Flèches visibles UNIQUEMENT sur PC (lg:flex), masquées sur mobile & tablette
+          - Navigation par glissement tactile (Swipe) au doigt sur mobile & tablette
+          - Activation du son directement sur place SANS ouvrir d'autre fenêtre/écran
           ======================================================== */}
-      <section className="relative w-full h-[80vh] sm:h-[88vh] lg:h-[95vh] bg-black overflow-hidden flex items-center justify-center">
+      <section 
+        className="relative w-full aspect-video sm:aspect-auto sm:h-[72vh] lg:h-[88vh] bg-black overflow-hidden flex items-center justify-center select-none"
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+      >
         
-        {/* Vidéo plein écran couvrant l'intégralité du carrousel sans bandes noires */}
-        <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
+        {/* Vidéo plein écran couvrant l'intégralité du carrousel de façon fluide */}
+        <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none flex items-center justify-center">
           <iframe
-            key={currentReel.id}
-            src={`https://www.youtube-nocookie.com/embed/${currentReel.id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${currentReel.id}&showinfo=0&rel=0&iv_load_policy=3&disablekb=1&modestbranding=1&playsinline=1`}
+            ref={iframeRef}
+            key={`${currentReel.id}-${isMuted ? 'muted' : 'unmuted'}`}
+            src={`https://www.youtube-nocookie.com/embed/${currentReel.id}?enablejsapi=1&autoplay=1&mute=${isMuted ? 1 : 0}&controls=0&loop=1&playlist=${currentReel.id}&playsinline=1&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1`}
             title={currentReel.label}
             allow="autoplay; encrypted-media; picture-in-picture"
             style={{
               width: 'max(100vw, 178vh)',
               height: 'max(56.25vw, 100vh)',
             }}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none transition-opacity duration-1000 scale-[1.05]"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none transition-opacity duration-700 scale-[1.02]"
           />
 
           {/* Dégradé cinématographique léger */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 pointer-events-none" />
         </div>
 
-        {/* Flèches de navigation du carrousel (Précédent / Suivant) */}
-        <div className="absolute inset-y-0 inset-x-4 sm:inset-x-8 z-30 flex items-center justify-between pointer-events-none">
+        {/* Flèches de navigation du carrousel (UNIQUEMENT SUR PC - lg:flex, MASQUÉES SUR MOBILE ET TABLETTE) */}
+        <div className="hidden lg:flex absolute inset-y-0 inset-x-6 z-30 items-center justify-between pointer-events-none">
           <button
             onClick={() => setActiveReelIndex((activeReelIndex - 1 + reels.length) % reels.length)}
-            className="pointer-events-auto w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/50 hover:bg-[#00ACC5] text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 shadow-2xl hover:scale-110 group"
+            className="pointer-events-auto w-12 h-12 rounded-full bg-black/60 hover:bg-[#00ACC5] text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 shadow-2xl hover:scale-110 group"
             aria-label="Vidéo précédente"
+            title="Vidéo précédente"
           >
             <ChevronRight className="w-5 h-5 rotate-180 transition-transform group-hover:-translate-x-0.5" />
           </button>
 
           <button
             onClick={() => setActiveReelIndex((activeReelIndex + 1) % reels.length)}
-            className="pointer-events-auto w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/50 hover:bg-[#00ACC5] text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 shadow-2xl hover:scale-110 group"
+            className="pointer-events-auto w-12 h-12 rounded-full bg-black/60 hover:bg-[#00ACC5] text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 shadow-2xl hover:scale-110 group"
             aria-label="Vidéo suivante"
+            title="Vidéo suivante"
           >
             <ChevronRight className="w-5 h-5 transition-transform group-hover:translate-x-0.5" />
           </button>
         </div>
 
-        {/* Bouton discret en bas à droite : Son & Plein écran */}
-        <div className="absolute bottom-6 right-6 z-30">
+        {/* Bouton direct pour activer/couper le son sur place (SANS ouvrir d'autre écran) */}
+        <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-30">
           <button
-            onClick={() => setIsModalOpen(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black/70 hover:bg-[#00ACC5] text-white backdrop-blur-md border border-white/20 text-xs font-semibold uppercase tracking-wider transition-all duration-300 shadow-2xl hover:scale-105 group"
-            title="Ouvrir la vidéo avec le son"
+            onClick={toggleSound}
+            className={`pointer-events-auto inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs font-bold uppercase tracking-wider backdrop-blur-md border transition-all duration-300 shadow-2xl hover:scale-105 group ${
+              !isMuted 
+                ? 'bg-[#00ACC5] text-white border-[#00ACC5] shadow-[0_0_20px_rgba(0,172,197,0.6)]' 
+                : 'bg-black/70 hover:bg-[#00ACC5] text-white border-white/20'
+            }`}
+            title={isMuted ? 'Activer le son de la vidéo' : 'Couper le son de la vidéo'}
           >
-            <Play className="w-3.5 h-3.5 fill-current text-[#00ACC5] group-hover:text-white transition-colors" />
-            <span>Son & Plein écran</span>
+            {!isMuted ? (
+              <>
+                <Volume2 className="w-4 h-4 text-white animate-bounce" />
+                <span>Son Activé</span>
+              </>
+            ) : (
+              <>
+                <VolumeX className="w-4 h-4 text-[#00ACC5] group-hover:text-white transition-colors" />
+                <span>Activer le son</span>
+              </>
+            )}
           </button>
         </div>
 
-        {/* Indicateur de la vidéo en cours en bas à gauche */}
-        <div className="absolute bottom-6 left-6 z-30 hidden sm:flex items-center gap-2 text-xs text-white/80 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">
+        {/* Indicateur vidéo & statut de la rotation automatique en bas à gauche */}
+        <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 z-30 flex items-center gap-2 text-xs text-white/90 bg-black/65 backdrop-blur-md px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-white/10">
           <span className="w-2 h-2 rounded-full bg-[#00ACC5] animate-pulse" />
-          <span>Vidéo {activeReelIndex + 1}/{reels.length} : <strong className="text-white">{currentReel.label}</strong></span>
+          <span className="font-semibold text-white truncate max-w-[140px] sm:max-w-none">
+            {currentReel.label}
+          </span>
+          <span className="text-[10px] text-slate-300 px-2 py-0.5 rounded-full bg-white/10 hidden sm:inline-block">
+            {isMuted ? '5s auto' : 'Son actif'}
+          </span>
         </div>
 
         {/* Transition vers la section suivante */}
@@ -146,16 +247,16 @@ export default function Hero() {
 
       {/* ========================================================
           2. SECTION DE PRÉSENTATION PLACÉE SOUS LE CARROUSEL / VIDÉO
-          (Spacieuse, aérée, contrôle des vidéos, CTAs et KPIs)
+          (Sélecteur de vidéos réelles, indicateurs 5s, CTAs et chiffres clés)
           ======================================================== */}
       <section className="bg-neutral-950 text-white py-14 sm:py-20 border-b border-neutral-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          {/* SÉLECTEUR DE VIDÉOS RÉELLES FBCOM */}
+          {/* SÉLECTEUR DE VIDÉOS RÉELLES FBCOM AVEC CONTRÔLE DIRECT */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-neutral-900/90 border border-neutral-800 mb-14 shadow-lg">
             <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#00ACC5] font-bold">
               <Film className="w-4 h-4" />
-              <span>Changer de production dans la vidéo :</span>
+              <span>Productions Réelles FBCOM :</span>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-2">
@@ -169,10 +270,24 @@ export default function Hero() {
                       : 'bg-neutral-800 text-neutral-300 hover:text-white hover:bg-neutral-700'
                   }`}
                 >
+                  <span className={`w-1.5 h-1.5 rounded-full ${activeReelIndex === idx ? 'bg-white' : 'bg-neutral-500'}`} />
                   <span>{reel.label}</span>
                 </button>
               ))}
             </div>
+
+            {/* Bouton de contrôle du son également disponible dans la barre */}
+            <button
+              onClick={toggleSound}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+                !isMuted 
+                  ? 'bg-[#00ACC5] text-white border-[#00ACC5]' 
+                  : 'bg-neutral-800 text-neutral-300 border-neutral-700 hover:text-white'
+              }`}
+            >
+              {!isMuted ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+              <span>{isMuted ? 'Activer le son' : 'Son activé'}</span>
+            </button>
           </div>
 
           {/* CONTENU PRINCIPAL : TITRE, TEXTE & CTAS */}
@@ -217,13 +332,6 @@ export default function Hero() {
                 <Play className="w-4 h-4 fill-current transition-transform group-hover:scale-110" />
                 <span>Explorer nos réalisations</span>
               </Link>
-
-              <button
-                onClick={() => setIsModalOpen(true)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-700 font-semibold text-sm transition-all"
-              >
-                <span>Voir la vidéo avec le son</span>
-              </button>
             </div>
           </div>
 
@@ -268,65 +376,6 @@ export default function Hero() {
 
         </div>
       </section>
-
-      {/* ========================================================
-          3. LECTEUR MODAL PLEIN ÉCRAN AVEC SON STÉRÉO
-          ======================================================== */}
-      {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 sm:p-6 backdrop-blur-xl animate-fade-in">
-          <div className="relative w-full max-w-5xl bg-neutral-900 rounded-3xl overflow-hidden shadow-2xl border border-neutral-700">
-            {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-800 bg-neutral-900/90">
-              <div>
-                <div className="text-xs text-[#00ACC5] font-bold uppercase tracking-wider">
-                  Production Réelle FBCOM • {currentReel.tag}
-                </div>
-                <h3 className="text-lg font-bold text-white">{currentReel.label}</h3>
-              </div>
-              <button
-                onClick={() => setIsModalOpen(false)}
-                className="w-10 h-10 rounded-full bg-neutral-800 hover:bg-[#00ACC5] text-white flex items-center justify-center transition-colors"
-                aria-label="Fermer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Modal Video Player with Audio */}
-            <div className="relative w-full aspect-video bg-black">
-              <iframe
-                src={`https://www.youtube.com/embed/${currentReel.id}?autoplay=1&rel=0&modestbranding=1`}
-                title={currentReel.label}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="w-full h-full"
-              />
-            </div>
-
-            {/* Modal Footer Switcher */}
-            <div className="p-4 bg-neutral-950 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-800">
-              <div className="text-xs text-neutral-400">
-                Client / Projet : <strong className="text-white">{currentReel.client}</strong>
-              </div>
-              <div className="flex items-center gap-2">
-                {reels.map((reel, idx) => (
-                  <button
-                    key={reel.id}
-                    onClick={() => setActiveReelIndex(idx)}
-                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
-                      activeReelIndex === idx
-                        ? 'bg-[#00ACC5] text-white'
-                        : 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700'
-                    }`}
-                  >
-                    {reel.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }
