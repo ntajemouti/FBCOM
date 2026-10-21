@@ -69,67 +69,51 @@ export default function Hero() {
   return (
     <>
       {/* ========================================================
-          1. VIDÉO HERO PLEIN ÉCRAN (UNIQUE VIDÉO OFFICIELLE FBCOM)
-          - 100% adaptée à tous les écrans (Mobile, Tablette, PC)
+          1. VIDÉO HERO
+          - Format 100% visible et adapté sans coupure sur Mobile, Tablette et PC
           - Lecture continue en boucle infinie (Loop)
-          - Activation directe du son sur place sans aucune autre fenêtre
+          - ZÉRO texte par-dessus la vidéo, ZÉRO badge (FBCOM AD REEL retiré)
+          - Bouton du son : Icône seule, transparente en gris (transparent grey), sans texte
           ======================================================== */}
-      <section className="relative w-full aspect-video sm:aspect-auto sm:h-[72vh] lg:h-[88vh] bg-black overflow-hidden flex items-center justify-center select-none">
+      <section className="relative w-full aspect-video sm:h-[65vh] md:h-[75vh] lg:h-[88vh] bg-black overflow-hidden flex items-center justify-center select-none">
         
-        {/* Vidéo plein écran fluide */}
-        <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none flex items-center justify-center">
+        {/* Conteneur vidéo adapté à 100% à l'écran sans aucun zoom excessif ni rognage */}
+        <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
           <iframe
             ref={iframeRef}
             key={`${video.id}-${isMuted ? 'muted' : 'unmuted'}`}
             src={`https://www.youtube-nocookie.com/embed/${video.id}?enablejsapi=1&autoplay=1&mute=${isMuted ? 1 : 0}&controls=0&loop=1&playlist=${video.id}&playsinline=1&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1`}
             title={video.label}
             allow="autoplay; encrypted-media; picture-in-picture"
+            className="w-full h-full aspect-video max-w-full max-h-full pointer-events-none transition-opacity duration-700"
             style={{
-              width: 'max(100vw, 178vh)',
-              height: 'max(56.25vw, 100vh)',
+              width: '100%',
+              height: '100%',
             }}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none transition-opacity duration-700 scale-[1.02]"
           />
 
           {/* Dégradé cinématographique léger */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20 pointer-events-none" />
         </div>
 
-        {/* Bouton direct pour activer / couper le son sur place */}
-        <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-30">
+        {/* Bouton du son : Icône seule, transparente en gris (transparent grey), discrète et élégante */}
+        <div className="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 z-30">
           <button
             onClick={toggleSound}
-            className={`pointer-events-auto inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs font-bold uppercase tracking-wider backdrop-blur-md border transition-all duration-300 shadow-2xl hover:scale-105 group ${
-              !isMuted 
-                ? 'bg-[#00ACC5] text-white border-[#00ACC5] shadow-[0_0_20px_rgba(0,172,197,0.6)]' 
-                : 'bg-black/70 hover:bg-[#00ACC5] text-white border-white/20'
-            }`}
+            className="pointer-events-auto w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-900/60 hover:bg-neutral-800/80 text-white/80 hover:text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 shadow-xl hover:scale-110 active:scale-95 group"
             title={isMuted ? 'Activer le son' : 'Couper le son'}
+            aria-label={isMuted ? 'Activer le son' : 'Couper le son'}
           >
             {!isMuted ? (
-              <>
-                <Volume2 className="w-4 h-4 text-white animate-bounce" />
-                <span>Son Activé</span>
-              </>
+              <Volume2 className="w-5 h-5 text-[#00ACC5] transition-transform group-hover:scale-110 animate-pulse" />
             ) : (
-              <>
-                <VolumeX className="w-4 h-4 text-[#00ACC5] group-hover:text-white transition-colors" />
-                <span>Activer le son</span>
-              </>
+              <VolumeX className="w-5 h-5 text-white/70 transition-transform group-hover:scale-110" />
             )}
           </button>
         </div>
 
-        {/* Badge informatif en bas à gauche */}
-        <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 z-30 flex items-center gap-2 text-xs text-white/90 bg-black/65 backdrop-blur-md px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-white/10">
-          <span className="w-2 h-2 rounded-full bg-[#00ACC5] animate-pulse" />
-          <span className="font-semibold text-white truncate max-w-[160px] sm:max-w-none">
-            {video.label}
-          </span>
-        </div>
-
         {/* Transition vers la section suivante */}
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-neutral-950 to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-neutral-950 to-transparent pointer-events-none" />
       </section>
 
       {/* ========================================================
