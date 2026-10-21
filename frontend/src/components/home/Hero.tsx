@@ -1,99 +1,53 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import Link from 'next/link';
 import { 
   ChevronRight, Sparkles, 
   Video, Calendar, Award, CheckCircle2,
   Volume2, VolumeX, Play
 } from 'lucide-react';
-import { api } from '@/lib/api';
-
-const DEFAULT_VIDEO = {
-  id: 'KoRJ7JxoUMc',
-  label: 'FBCOM Showreel Officiel',
-  tag: 'Production Audiovisuelle & Événementielle'
-};
 
 export default function Hero() {
-  const [video, setVideo] = useState(DEFAULT_VIDEO);
   const [isMuted, setIsMuted] = useState(true);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
-  // Allow dynamic hero video from settings if configured
-  useEffect(() => {
-    async function loadHeroSetting() {
-      try {
-        const settings = await api.getSettings();
-        if (settings && settings.hero_video_id) {
-          setVideo({
-            id: settings.hero_video_id,
-            label: settings.hero_video_title || 'FBCOM Showreel Officiel',
-            tag: 'Production Vedette'
-          });
-        }
-      } catch {
-        // use default video
-      }
-    }
-    loadHeroSetting();
-  }, []);
-
-  // In-place Audio Toggle without opening any other window/screen
+  // In-place Audio Toggle directly on the native HTML5 video element
   const toggleSound = () => {
-    const nextMuted = !isMuted;
-    setIsMuted(nextMuted);
-
-    if (iframeRef.current && iframeRef.current.contentWindow) {
-      iframeRef.current.contentWindow.postMessage(
-        JSON.stringify({
-          event: 'command',
-          func: nextMuted ? 'mute' : 'unMute',
-          args: []
-        }),
-        '*'
-      );
-      if (!nextMuted) {
-        iframeRef.current.contentWindow.postMessage(
-          JSON.stringify({
-            event: 'command',
-            func: 'setVolume',
-            args: [100]
-          }),
-          '*'
-        );
-      }
+    if (videoRef.current) {
+      const nextMuted = !videoRef.current.muted;
+      videoRef.current.muted = nextMuted;
+      setIsMuted(nextMuted);
     }
   };
 
   return (
     <>
       {/* ========================================================
-          1. VIDÉO HERO
+          1. VIDÉO HERO 100% NATIVE MP4 (ZÉRO YOUTUBE)
+          - Vidéo HD 1080p téléchargée et hébergée directement sur le site
           - Format 100% visible et adapté sans coupure sur Mobile, Tablette et PC
-          - Lecture continue en boucle infinie (Loop)
-          - ZÉRO texte par-dessus la vidéo, ZÉRO badge (FBCOM AD REEL retiré)
+          - Lecture continue en boucle infinie native (Loop)
+          - ZÉRO texte par-dessus la vidéo, ZÉRO badge
           - Bouton du son : Icône seule, transparente en gris (transparent grey), sans texte
           ======================================================== */}
       <section className="relative w-full aspect-video sm:h-[65vh] md:h-[75vh] lg:h-[88vh] bg-black overflow-hidden flex items-center justify-center select-none">
         
-        {/* Conteneur vidéo adapté à 100% à l'écran sans aucun zoom excessif ni rognage */}
+        {/* Vidéo native MP4 adaptée à 100% à l'écran sans aucun rognage ni zoom */}
         <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
-          <iframe
-            ref={iframeRef}
-            key={`${video.id}-${isMuted ? 'muted' : 'unmuted'}`}
-            src={`https://www.youtube-nocookie.com/embed/${video.id}?enablejsapi=1&autoplay=1&mute=${isMuted ? 1 : 0}&controls=0&loop=1&playlist=${video.id}&playsinline=1&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1`}
-            title={video.label}
-            allow="autoplay; encrypted-media; picture-in-picture"
-            className="w-full h-full aspect-video max-w-full max-h-full pointer-events-none transition-opacity duration-700"
-            style={{
-              width: '100%',
-              height: '100%',
-            }}
+          <video
+            ref={videoRef}
+            src="/videos/hero.mp4"
+            autoPlay
+            loop
+            muted={isMuted}
+            playsInline
+            preload="auto"
+            className="w-full h-full object-contain sm:object-cover aspect-video transition-opacity duration-700"
           />
 
           {/* Dégradé cinématographique léger */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20 pointer-events-none" />
         </div>
 
         {/* Bouton du son : Icône seule, transparente en gris (transparent grey), discrète et élégante */}
