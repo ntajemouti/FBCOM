@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { 
   ChevronRight, Sparkles, 
   Video, Calendar, Award, CheckCircle2,
-  Volume2, VolumeX, Play, ChevronDown
+  Volume2, VolumeX, Play, Maximize, ChevronDown
 } from 'lucide-react';
 
 export default function Hero() {
@@ -21,57 +21,95 @@ export default function Hero() {
     }
   };
 
+  // Fullscreen support for mobile & desktop
+  const toggleFullscreen = () => {
+    if (videoRef.current) {
+      if (videoRef.current.requestFullscreen) {
+        videoRef.current.requestFullscreen();
+      } else if ((videoRef.current as any).webkitEnterFullscreen) {
+        // iOS Safari native fullscreen
+        (videoRef.current as any).webkitEnterFullscreen();
+      }
+    }
+  };
+
   return (
     <>
       {/* ========================================================
-          1. VIDÉO HERO 100% NATIVE MP4 (PLEIN ÉCRAN SUR MOBILE)
-          - h-[100dvh] sur mobile : occupe 100% de l'écran du téléphone
-          - object-cover : remplit tout l'espace sans bande noire
-          - Bouton du son discret en bas à droite (icône transparente grise)
+          1. VIDÉO HERO 100% NATIVE MP4 (100% VISIBLE SANS AUCUN ROGNAGE)
+          - h-[100dvh] sur mobile : occupe tout l'écran du téléphone
+          - object-contain : 100% de la vidéo apparaît sans AUCUNE coupure
+          - Arrière-plan cinématique dynamique flouté (Ambient Blur) pour remplir l'espace
+          - Bouton du son + Plein écran discrets en gris transparent
           ======================================================== */}
-      <section className="relative w-full h-[100dvh] sm:h-[85vh] lg:h-[92vh] bg-black overflow-hidden flex items-center justify-center select-none">
+      <section className="relative w-full h-[100dvh] sm:h-[85vh] lg:h-[92vh] bg-neutral-950 overflow-hidden flex items-center justify-center select-none">
         
-        {/* Vidéo native MP4 plein écran */}
-        <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
+        {/* Arrière-plan dynamique ambiant flouté : remplit tout l'écran mobile de couleurs et mouvements */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none select-none">
           <video
-            ref={videoRef}
             src="/videos/hero.mp4"
             autoPlay
             loop
-            muted={isMuted}
+            muted
             playsInline
             preload="auto"
-            className="w-full h-full object-cover transition-opacity duration-700"
+            className="w-full h-full object-cover filter blur-3xl scale-125 opacity-35 brightness-75"
+            aria-hidden="true"
           />
-
-          {/* Dégradé cinématographique léger */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-black/30 pointer-events-none" />
+          <div className="absolute inset-0 bg-black/40" />
         </div>
 
-        {/* Bouton du son : Icône seule, transparente en gris (transparent grey), discrète et élégante */}
-        <div className="absolute bottom-6 right-6 sm:bottom-8 sm:right-8 z-30">
-          <button
-            onClick={toggleSound}
-            className="pointer-events-auto w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-neutral-900/60 hover:bg-neutral-800/80 text-white/80 hover:text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 shadow-xl hover:scale-110 active:scale-95 group"
-            title={isMuted ? 'Activer le son' : 'Couper le son'}
-            aria-label={isMuted ? 'Activer le son' : 'Couper le son'}
-          >
-            {!isMuted ? (
-              <Volume2 className="w-5 h-5 text-[#00ACC5] transition-transform group-hover:scale-110 animate-pulse" />
-            ) : (
-              <VolumeX className="w-5 h-5 text-white/70 transition-transform group-hover:scale-110" />
-            )}
-          </button>
+        {/* Vidéo principale : 100% VISIBLE ET NETTE, ZÉRO COUPURE */}
+        <div className="relative z-10 w-full max-w-6xl mx-auto px-2 sm:px-6 flex items-center justify-center">
+          <div className="relative w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.9)] border border-white/15 bg-black">
+            <video
+              ref={videoRef}
+              src="/videos/hero.mp4"
+              autoPlay
+              loop
+              muted={isMuted}
+              playsInline
+              preload="auto"
+              className="w-full h-full object-contain"
+            />
+
+            {/* Boutons discrets transparents en bas à droite de la vidéo */}
+            <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-30 flex items-center gap-2">
+              {/* Bouton Plein Écran */}
+              <button
+                onClick={toggleFullscreen}
+                className="pointer-events-auto w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-neutral-900/60 hover:bg-neutral-800/80 text-white/80 hover:text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 shadow-xl hover:scale-110 active:scale-95"
+                title="Plein écran"
+                aria-label="Plein écran"
+              >
+                <Maximize className="w-4 h-4 text-white/80" />
+              </button>
+
+              {/* Bouton Son */}
+              <button
+                onClick={toggleSound}
+                className="pointer-events-auto w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-neutral-900/60 hover:bg-neutral-800/80 text-white/80 hover:text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 shadow-xl hover:scale-110 active:scale-95 group"
+                title={isMuted ? 'Activer le son' : 'Couper le son'}
+                aria-label={isMuted ? 'Activer le son' : 'Couper le son'}
+              >
+                {!isMuted ? (
+                  <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#00ACC5] transition-transform group-hover:scale-110 animate-pulse" />
+                ) : (
+                  <VolumeX className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 transition-transform group-hover:scale-110" />
+                )}
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* Indicateur discret de scroll sur mobile */}
-        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none opacity-70 sm:hidden">
-          <span className="text-[10px] tracking-widest uppercase text-white/70 mb-0.5 font-medium">Découvrir</span>
-          <ChevronDown className="w-4 h-4 text-white/80 animate-bounce" />
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none opacity-60 sm:hidden">
+          <span className="text-[9px] tracking-widest uppercase text-white/70 mb-0.5 font-medium">Découvrir</span>
+          <ChevronDown className="w-3.5 h-3.5 text-white/70 animate-bounce" />
         </div>
 
         {/* Transition vers la section suivante */}
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-neutral-950 to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-14 bg-gradient-to-t from-neutral-950 to-transparent pointer-events-none z-10" />
       </section>
 
       {/* ========================================================
