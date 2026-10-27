@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { 
   ChevronRight, Sparkles, 
   Video, Calendar, Award, CheckCircle2,
-  Volume2, VolumeX, Play
+  Volume2, VolumeX, Play, ChevronDown
 } from 'lucide-react';
 
 export default function Hero() {
@@ -24,16 +24,14 @@ export default function Hero() {
   return (
     <>
       {/* ========================================================
-          1. VIDÉO HERO 100% NATIVE MP4 (ZÉRO YOUTUBE)
-          - Vidéo HD 1080p téléchargée et hébergée directement sur le site
-          - Format 100% visible et adapté sans coupure sur Mobile, Tablette et PC
-          - Lecture continue en boucle infinie native (Loop)
-          - ZÉRO texte par-dessus la vidéo, ZÉRO badge
-          - Bouton du son : Icône seule, transparente en gris (transparent grey), sans texte
+          1. VIDÉO HERO 100% NATIVE MP4 (PLEIN ÉCRAN SUR MOBILE)
+          - h-[100dvh] sur mobile : occupe 100% de l'écran du téléphone
+          - object-cover : remplit tout l'espace sans bande noire
+          - Bouton du son discret en bas à droite (icône transparente grise)
           ======================================================== */}
-      <section className="relative w-full aspect-video sm:h-[65vh] md:h-[75vh] lg:h-[88vh] bg-black overflow-hidden flex items-center justify-center select-none">
+      <section className="relative w-full h-[100dvh] sm:h-[85vh] lg:h-[92vh] bg-black overflow-hidden flex items-center justify-center select-none">
         
-        {/* Vidéo native MP4 adaptée à 100% à l'écran sans aucun rognage ni zoom */}
+        {/* Vidéo native MP4 plein écran */}
         <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
           <video
             ref={videoRef}
@@ -43,18 +41,18 @@ export default function Hero() {
             muted={isMuted}
             playsInline
             preload="auto"
-            className="w-full h-full object-contain sm:object-cover aspect-video transition-opacity duration-700"
+            className="w-full h-full object-cover transition-opacity duration-700"
           />
 
           {/* Dégradé cinématographique léger */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-black/30 pointer-events-none" />
         </div>
 
         {/* Bouton du son : Icône seule, transparente en gris (transparent grey), discrète et élégante */}
-        <div className="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 z-30">
+        <div className="absolute bottom-6 right-6 sm:bottom-8 sm:right-8 z-30">
           <button
             onClick={toggleSound}
-            className="pointer-events-auto w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-900/60 hover:bg-neutral-800/80 text-white/80 hover:text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 shadow-xl hover:scale-110 active:scale-95 group"
+            className="pointer-events-auto w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-neutral-900/60 hover:bg-neutral-800/80 text-white/80 hover:text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 shadow-xl hover:scale-110 active:scale-95 group"
             title={isMuted ? 'Activer le son' : 'Couper le son'}
             aria-label={isMuted ? 'Activer le son' : 'Couper le son'}
           >
@@ -66,8 +64,14 @@ export default function Hero() {
           </button>
         </div>
 
+        {/* Indicateur discret de scroll sur mobile */}
+        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none opacity-70 sm:hidden">
+          <span className="text-[10px] tracking-widest uppercase text-white/70 mb-0.5 font-medium">Découvrir</span>
+          <ChevronDown className="w-4 h-4 text-white/80 animate-bounce" />
+        </div>
+
         {/* Transition vers la section suivante */}
-        <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-neutral-950 to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-neutral-950 to-transparent pointer-events-none" />
       </section>
 
       {/* ========================================================
