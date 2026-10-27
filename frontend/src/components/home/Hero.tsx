@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { 
   ChevronRight, Sparkles, 
   Video, Calendar, Award, CheckCircle2,
-  Volume2, VolumeX, Play, ChevronDown
+  Volume2, VolumeX, Play
 } from 'lucide-react';
 
 export default function Hero() {
@@ -24,51 +24,49 @@ export default function Hero() {
   return (
     <>
       {/* ========================================================
-          1. VIDÉO HERO PLEIN ÉCRAN VERTICAL SUR MOBILE (FORMAT REELS / TIKTOK 100VH)
-          - h-[100dvh] w-full object-cover : remplit 100% de l'écran du téléphone
-          - ZÉRO bande noire, ZÉRO cadre, ZÉRO flou
-          - Bouton du son discret en bas à droite (gris transparent)
+          1. VIDÉO HERO 100% LARGEUR (CHADA L'3ORD) - MOITIÉ DE L'ÉCRAN MOBILE (~50VH)
+          - Sur mobile : prend la moitié de l'écran (~48-50vh) pour un équilibre parfait
+          - Format pleine largeur (w-full) adapté à 100% à l'écran du téléphone
+          - Vidéo 100% visible, claire, nette, HD 1080p sans AUCUN rognage
+          - Bouton du son discret en bas à droite (icône transparente grise)
           ======================================================== */}
-      <section className="relative w-full h-[100dvh] sm:h-[85vh] lg:h-[92vh] bg-black overflow-hidden flex items-center justify-center select-none">
+      <section className="relative w-full h-[48vh] sm:h-[70vh] lg:h-[85vh] min-h-[260px] bg-black overflow-hidden flex items-center justify-center select-none pt-12 sm:pt-0">
         
-        {/* Vidéo native MP4 plein écran vertical sur mobile & cinématographique sur PC */}
-        <video
-          ref={videoRef}
-          src="/videos/hero.mp4"
-          autoPlay
-          loop
-          muted={isMuted}
-          playsInline
-          preload="auto"
-          className="w-full h-full object-cover"
-        />
+        {/* Conteneur vidéo 100% largeur */}
+        <div className="relative w-full h-full flex items-center justify-center bg-black overflow-hidden">
+          <video
+            ref={videoRef}
+            src="/videos/hero.mp4"
+            autoPlay
+            loop
+            muted={isMuted}
+            playsInline
+            preload="auto"
+            className="w-full h-full object-contain sm:object-cover aspect-video transition-opacity duration-500"
+          />
 
-        {/* Dégradé cinématographique léger */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/25 pointer-events-none" />
+          {/* Dégradé cinématographique léger */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20 pointer-events-none" />
 
-        {/* Bouton du son discret en bas à droite (icône transparente grise) */}
-        <div className="absolute bottom-6 right-6 sm:bottom-8 sm:right-8 z-30">
-          <button
-            onClick={toggleSound}
-            className="pointer-events-auto w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-neutral-900/60 hover:bg-neutral-800/80 text-white/80 hover:text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 shadow-xl hover:scale-110 active:scale-95 group"
-            title={isMuted ? 'Activer le son' : 'Couper le son'}
-            aria-label={isMuted ? 'Activer le son' : 'Couper le son'}
-          >
-            {!isMuted ? (
-              <Volume2 className="w-5 h-5 text-[#00ACC5] transition-transform group-hover:scale-110 animate-pulse" />
-            ) : (
-              <VolumeX className="w-5 h-5 text-white/70 transition-transform group-hover:scale-110" />
-            )}
-          </button>
-        </div>
-
-        {/* Petite flèche discrète animée pour inviter à scroller sur mobile */}
-        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none opacity-60 sm:hidden">
-          <ChevronDown className="w-4 h-4 text-white/80 animate-bounce" />
+          {/* Bouton du son discret en bas à droite */}
+          <div className="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 z-30">
+            <button
+              onClick={toggleSound}
+              className="pointer-events-auto w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-neutral-900/60 hover:bg-neutral-800/80 text-white/80 hover:text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 shadow-xl hover:scale-110 active:scale-95 group"
+              title={isMuted ? 'Activer le son' : 'Couper le son'}
+              aria-label={isMuted ? 'Activer le son' : 'Couper le son'}
+            >
+              {!isMuted ? (
+                <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#00ACC5] transition-transform group-hover:scale-110 animate-pulse" />
+              ) : (
+                <VolumeX className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 transition-transform group-hover:scale-110" />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Transition fluide vers la section suivante */}
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-neutral-950 to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-neutral-950 to-transparent pointer-events-none" />
       </section>
 
       {/* ========================================================
