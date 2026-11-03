@@ -2,35 +2,34 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Hero from '@/components/home/Hero';
 import PartnersTicker from '@/components/home/PartnersTicker';
-import IntroSection from '@/components/home/IntroSection';
+import ThreeCameraViewer from '@/components/camera/ThreeCameraViewer';
+import BrandStorySection from '@/components/home/BrandStorySection';
 import ServicesSection from '@/components/home/ServicesSection';
-import ValuesSection from '@/components/home/ValuesSection';
+import EquipmentSection from '@/components/home/EquipmentSection';
 import ProjectsSection from '@/components/home/ProjectsSection';
-import TestimonialsSection from '@/components/home/TestimonialsSection';
+import TeamSection from '@/components/home/TeamSection';
 import CtaBanner from '@/components/home/CtaBanner';
 import { api } from '@/lib/api';
 
 export const metadata = {
-  title: 'FBCOM – Video Production, Événementiel & Communication',
-  description: 'FBCOM Sarl AU est un acteur dynamique et innovant dans les domaines de l’événementiel, de la communication et de la production.',
+  title: 'FBCOM — Agence Globale de Communication, Événementiel & Production Audiovisuelle',
+  description: 'FBCOM Sarl AU — Le plaisir de communiquer. Conception, production audiovisuelle 4K/8K, 3D motion design, stands et organisation d’événements au Maroc.',
 };
 
 export default async function HomePage() {
-  const [services, partners] = await Promise.all([
-    api.getServices(),
-    api.getPartners(),
-  ]);
+  const partners = await api.getPartners();
 
   return (
-    <main className="min-h-screen bg-white text-gray-900">
+    <main className="min-h-screen bg-[#060911] text-[#E2E8F0]">
       <Navbar />
       <Hero />
       <PartnersTicker partners={partners} />
-      <IntroSection />
-      <ServicesSection services={services} />
-      <ValuesSection />
+      <ThreeCameraViewer />
+      <BrandStorySection />
+      <ServicesSection />
+      <EquipmentSection />
       <ProjectsSection />
-      <TestimonialsSection />
+      <TeamSection />
       <CtaBanner />
       <Footer />
     </main>

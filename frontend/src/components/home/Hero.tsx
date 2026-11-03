@@ -3,21 +3,23 @@
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
 import { 
-  ChevronRight, Sparkles, 
-  Video, Calendar, Award, CheckCircle2,
-  Volume2, VolumeX, Play
+  ChevronRight, Sparkles,
+  Volume2, VolumeX, Play, Camera
 } from 'lucide-react';
 
 export default function Hero() {
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  // In-place Audio Toggle directly on the native HTML5 video element
+  // In-place Audio Toggle directly on native HTML5 video element
   const toggleSound = () => {
     if (videoRef.current) {
       const nextMuted = !videoRef.current.muted;
       videoRef.current.muted = nextMuted;
       setIsMuted(nextMuted);
+      if (!nextMuted && videoRef.current.paused) {
+        videoRef.current.play().catch(() => {});
+      }
     }
   };
 
@@ -42,11 +44,22 @@ export default function Hero() {
             muted={isMuted}
             playsInline
             preload="auto"
-            className="w-full h-full object-contain sm:object-cover aspect-video transition-opacity duration-500"
+            className="w-full h-full object-contain aspect-video transition-opacity duration-500"
           />
 
           {/* Dégradé cinématographique léger */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#060911] via-transparent to-black/30 pointer-events-none" />
+
+          {/* Top Cinema HUD Tag on Desktop */}
+          <div className="absolute top-4 left-6 hidden sm:flex items-center gap-3 z-30 pointer-events-none">
+            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10px] font-mono-tech text-cyan-300">
+              <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+              <span>SHOWREEL OFFICIEL FBCOM</span>
+            </span>
+            <span className="px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-[10px] font-mono-tech text-slate-400">
+              1080P PRORES 422
+            </span>
+          </div>
 
           {/* Bouton du son discret en bas à droite */}
           <div className="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 z-30">
@@ -66,98 +79,66 @@ export default function Hero() {
         </div>
 
         {/* Transition fluide vers la section suivante */}
-        <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-neutral-950 to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-[#060911] to-transparent pointer-events-none" />
       </section>
 
       {/* ========================================================
-          2. SECTION DE PRÉSENTATION PLACÉE SOUS LA VIDÉO
-          (Titre fort, texte de positionnement, CTAs et chiffres clés)
+          2. BANNIÈRE D'ACCROCHE & NAVIGATION RAPIDE VERS LE STUDIO 3D
           ======================================================== */}
-      <section className="bg-neutral-950 text-white py-14 sm:py-20 border-b border-neutral-800">
+      <section className="bg-[#060911] text-white pt-8 pb-14 border-b border-[#00ACC5]/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          {/* CONTENU PRINCIPAL : TITRE, TEXTE & CTAS */}
-          <div className="max-w-4xl mx-auto text-center mb-16">
+          
+          <div className="max-w-4xl mx-auto text-center">
             
-            {/* Badge */}
+            {/* Signature Slogan Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00ACC5]/15 border border-[#00ACC5]/30 text-[#00ACC5] text-xs font-bold uppercase tracking-wider mb-6">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>100% Réalisations Réelles • FBCOM SARL AU • Casablanca</span>
+              <span>« Le plaisir de communiquer » • Agence Globale Casablanca</span>
             </div>
 
             {/* Titre fort */}
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
-              L’art de valoriser vos projets <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-[#00ACC5]">
-                en vidéo & événements
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6">
+              L’Art de Sublimer Vos Projets <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-100 to-[#00ACC5]">
+                en Vidéo, Événementiel & 3D
               </span>
-            </h2>
+            </h1>
 
             {/* Paragraphe descriptif */}
-            <p className="text-base sm:text-xl text-neutral-300 leading-relaxed max-w-3xl mx-auto mb-10 font-normal">
-              FBCOM conçoit, produit et réalise vos films institutionnels, spots publicitaires, 
-              couvertures d’événements et animations motion design au Maroc avec une exigence créative 
-              et technique de haut niveau.
+            <p className="text-base sm:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto mb-10 font-normal">
+              De la conception stratégique à la réalisation technique sur le terrain, 
+              <strong> FBCOM Sarl AU</strong> produit vos films institutionnels, vos campagnes nationales, 
+              vos aménagements d’espaces et vos manifestations d’envergure au Maroc.
             </p>
 
-            {/* Boutons d'action */}
+            {/* Boutons d'action rapides */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-[#00ACC5] hover:bg-[#1B3C67] text-white font-bold text-sm tracking-wide transition-all duration-300 shadow-[0_0_25px_rgba(0,172,197,0.4)] hover:scale-105 group"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-[#00ACC5] hover:bg-[#1B3C68] text-white font-bold text-sm tracking-wide transition-all duration-300 shadow-[0_0_25px_rgba(0,172,197,0.4)] hover:scale-105 group"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Contacter l’agence</span>
                 <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
 
-              <Link
-                href="/realisations"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white text-gray-900 hover:bg-[#00ACC5] hover:text-white font-bold text-sm tracking-wide transition-all duration-300 shadow-xl hover:scale-105 group"
+              <a
+                href="#camera-experience"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-[#1B3C68] hover:bg-[#00ACC5] text-white font-bold text-sm tracking-wide transition-all duration-300 shadow-xl hover:scale-105 border border-[#00ACC5]/40 group"
+              >
+                <Camera className="w-4 h-4 text-cyan-300 transition-transform group-hover:scale-110" />
+                <span>Tester le Studio Caméra 3D</span>
+              </a>
+
+              <a
+                href="#realisations"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white/10 hover:bg-white text-white hover:text-black font-bold text-sm tracking-wide transition-all duration-300 border border-white/20 hover:scale-105 group"
               >
                 <Play className="w-4 h-4 fill-current transition-transform group-hover:scale-110" />
-                <span>Explorer nos réalisations</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* 4 CARTES STATISTIQUES LISIBLES ET AÉRÉES */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-            <div className="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 hover:border-[#00ACC5]/50 transition-all text-left">
-              <div className="text-xs text-[#00ACC5] font-semibold uppercase tracking-wider mb-2 flex items-center justify-between">
-                <span>Production</span>
-                <Video className="w-4 h-4" />
-              </div>
-              <div className="text-3xl font-black text-white">600+</div>
-              <div className="text-xs text-neutral-400 mt-1">Films & Vidéos réalisés</div>
+                <span>Nos Réalisations Réelles</span>
+              </a>
             </div>
 
-            <div className="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 hover:border-[#00ACC5]/50 transition-all text-left">
-              <div className="text-xs text-[#00ACC5] font-semibold uppercase tracking-wider mb-2 flex items-center justify-between">
-                <span>Événementiel</span>
-                <Calendar className="w-4 h-4" />
-              </div>
-              <div className="text-3xl font-black text-white">10+ ans</div>
-              <div className="text-xs text-neutral-400 mt-1">Au service des marques</div>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 hover:border-[#00ACC5]/50 transition-all text-left">
-              <div className="text-xs text-[#00ACC5] font-semibold uppercase tracking-wider mb-2 flex items-center justify-between">
-                <span>Équipe</span>
-                <Award className="w-4 h-4" />
-              </div>
-              <div className="text-3xl font-black text-white">42+</div>
-              <div className="text-xs text-neutral-400 mt-1">Experts & Techniciens</div>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 hover:border-[#00ACC5]/50 transition-all text-left">
-              <div className="text-xs text-[#00ACC5] font-semibold uppercase tracking-wider mb-2 flex items-center justify-between">
-                <span>Authenticité</span>
-                <CheckCircle2 className="w-4 h-4" />
-              </div>
-              <div className="text-3xl font-black text-[#00ACC5]">100%</div>
-              <div className="text-xs text-neutral-400 mt-1">Projets Réels Réalisés</div>
-            </div>
           </div>
 
         </div>

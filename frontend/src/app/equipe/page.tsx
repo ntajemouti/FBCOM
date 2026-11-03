@@ -1,88 +1,54 @@
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import TeamSection from '@/components/home/TeamSection';
+import EquipmentSection from '@/components/home/EquipmentSection';
 import Link from 'next/link';
-import { ArrowRight, Users } from 'lucide-react';
+import { ChevronRight, Sparkles } from 'lucide-react';
 
 export const metadata = {
-  title: 'Notre Équipe & Pôles de Compétences — FBCOM',
-  description: 'Rencontrez les talents et experts qui orchestrent vos projets chez FBCOM.',
+  title: 'Notre Équipe & Organigramme — FBCOM Sarl AU',
+  description: 'Découvrez l’équipe de direction et les pôles de compétences techniques de FBCOM Sarl AU à Casablanca.',
 };
 
 export default function EquipePage() {
-  const poles = [
-    {
-      title: 'Pôle Direction & Stratégie',
-      desc: 'Cadrage des projets, accompagnement conseil et supervision de la relation client.',
-      members: ['Direction Générale', 'Consultant Stratégie de Marque', 'Responsable Partenariats']
-    },
-    {
-      title: 'Pôle Événementiel & Scénographie',
-      desc: 'Conception des espaces, gestion logistique, coordination technique et régie directe.',
-      members: ['Chef de Projet Événementiel', 'Régisseur Général', 'Scénographe 3D']
-    },
-    {
-      title: 'Pôle Production Audiovisuelle',
-      desc: 'Tournage, cadre, lumière, son, montage cinématique et étalonnage haute fidélité.',
-      members: ['Réalisateur & Cadreur', 'Pilote de Drone certifié', 'Monteur & Étalonneur']
-    },
-    {
-      title: 'Pôle Création & Motion Design',
-      desc: 'Graphisme, animations 2D/3D, infographies animées et identités visuelles dynamiques.',
-      members: ['Lead Motion Designer', 'Graphiste & Directeur Artistique']
-    },
-  ];
-
   return (
-    <div className="min-h-screen bg-[#07090E] flex flex-col">
+    <div className="min-h-screen bg-[#060911] text-[#E2E8F0] flex flex-col">
       <Navbar />
 
-      <main className="flex-1 pt-32 pb-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
-        
+      <main className="flex-1 pt-32 pb-24">
         {/* Header */}
-        <div className="text-center mb-16">
-          <span className="inline-block px-3 py-1 rounded-full bg-[#00D2ED]/10 text-[#00D2ED] text-xs font-semibold uppercase tracking-wider mb-3">
-            L'Équipe FBCOM
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-            Des talents dédiés à votre réussite
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00ACC5]/15 border border-[#00ACC5]/30 text-[#00ACC5] text-xs font-bold uppercase tracking-wider mb-6">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Organisation & Capital Humain • FBCOM</span>
+          </div>
+
+          <h1 className="text-4xl sm:text-6xl font-black text-white tracking-tight mb-6">
+            Notre Équipe Humaine & Pôles Experts
           </h1>
-          <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto">
-            Une synergie de compétences créatives et opérationnelles pour transformer chaque défi en succès retentissant.
+
+          <p className="text-slate-300 text-base sm:text-xl max-w-3xl mx-auto leading-relaxed">
+            De la direction générale aux réalisateurs, scénaristes, ingénieurs du son et motion designers, 
+            chaque talent est mobilisé pour l’excellence de vos projets.
           </p>
         </div>
 
-        {/* Poles Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          {poles.map((p, i) => (
-            <div key={i} className="glass-card rounded-2xl p-8 border border-white/10">
-              <span className="text-xs text-[#00D2ED] font-mono uppercase font-bold tracking-wider">
-                Département 0{i + 1}
-              </span>
-              <h3 className="text-xl font-bold text-white mt-1 mb-3">{p.title}</h3>
-              <p className="text-xs text-slate-400 leading-relaxed mb-6">{p.desc}</p>
-              
-              <div className="space-y-2 pt-4 border-t border-white/5">
-                {p.members.map((m, idx) => (
-                  <div key={idx} className="flex items-center gap-2 text-xs text-slate-300">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#00D2ED]" />
-                    <span>{m}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+        {/* Team Component */}
+        <TeamSection />
 
-        <div className="text-center">
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#00D2ED] text-black font-semibold hover:bg-[#00B8D0] transition-all shadow-lg"
+        {/* Technical Gear */}
+        <EquipmentSection />
+
+        {/* Bottom CTA */}
+        <div className="text-center py-16">
+          <Link 
+            href="/contact" 
+            className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#00ACC5] hover:bg-[#1B3C68] text-white font-bold text-sm tracking-wide transition-all duration-300 shadow-[0_0_25px_rgba(0,172,197,0.4)] hover:scale-105"
           >
-            <span>Échanger avec notre équipe</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>Prendre contact avec la direction</span>
+            <ChevronRight className="w-4 h-4" />
           </Link>
         </div>
-
       </main>
 
       <Footer />

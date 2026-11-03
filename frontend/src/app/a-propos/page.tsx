@@ -1,69 +1,54 @@
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import BrandStorySection from '@/components/home/BrandStorySection';
+import TeamSection from '@/components/home/TeamSection';
 import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Sparkles } from 'lucide-react';
 
 export const metadata = {
-  title: 'À Propos — FBCOM',
-  description: 'Présentation générale, histoire et valeurs de FBCOM SARL AU.',
+  title: 'À Propos — FBCOM Sarl AU | Agence Globale de Communication & Événementiel',
+  description: 'Présentation générale, mission, vision, valeurs et organigramme de FBCOM Sarl AU.',
 };
 
 export default function AProposPage() {
   return (
-    <div className="min-h-screen bg-white text-gray-900 flex flex-col">
+    <div className="min-h-screen bg-[#060911] text-[#E2E8F0] flex flex-col">
       <Navbar />
 
-      <main className="flex-1 pt-32 pb-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
-        
-        <div className="mb-12">
-          <div className="section-bullet mb-3">introduction</div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">
-            PRÉSENTATION GÉNÉRALE
+      <main className="flex-1 pt-32 pb-24">
+        {/* Header Hero */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00ACC5]/15 border border-[#00ACC5]/30 text-[#00ACC5] text-xs font-bold uppercase tracking-wider mb-6">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>« Le plaisir de communiquer » • FBCOM SARL AU</span>
+          </div>
+
+          <h1 className="text-4xl sm:text-6xl font-black text-white tracking-tight mb-6">
+            Présentation Générale & Identité
           </h1>
-          <p className="text-gray-500 text-sm sm:text-base">
-            Acteur dynamique et innovant dans les domaines de l’événementiel, de la communication et de la production.
+
+          <p className="text-slate-300 text-base sm:text-xl max-w-3xl mx-auto leading-relaxed">
+            Agence de communication et d’événementiel à dimension globale, spécialisée dans la conception, 
+            la production et la mise en œuvre de projets innovants et à fort impact.
           </p>
         </div>
 
-        <div className="bg-gray-50 rounded-3xl p-8 sm:p-12 border border-gray-200 mb-12 space-y-6">
-          <h2 className="text-2xl font-bold text-gray-900">FBCOM, c’est quoi ?</h2>
-          <p className="text-gray-600 text-base leading-relaxed">
-            <strong className="text-gray-900">FBCOM Sarl AU</strong> est une entreprise spécialisée dans la communication, 
-            l’événementiel et la production audiovisuelle. Son activité repose sur la conception et la réalisation de projets 
-            destinés à valoriser l’image, les événements, les marques et les organisations.
-          </p>
-          <p className="text-gray-600 text-sm leading-relaxed">
-            Depuis notre création, nous nous sommes engagés à transformer les idées en réalités marquantes, en fournissant 
-            des services de haute qualité qui dépassent les attentes de nos clients. Qu’il s’agisse d’un congrès international, 
-            d’une campagne de sensibilisation nationale ou d’un film corporate cinématique, nous mettons notre expertise 
-            technique et créative au service de votre message.
-          </p>
-        </div>
+        {/* Brand Story (Mission, Vision, 4 Values, Stats) */}
+        <BrandStorySection />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          <div className="p-8 rounded-2xl bg-gray-50 border border-gray-200">
-            <h3 className="text-xl font-bold text-gray-900 mb-3">Notre Vision</h3>
-            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              Être le partenaire créatif de référence pour valoriser le patrimoine, l’innovation et l’image des institutions 
-              et entreprises au Maroc et à l’international.
-            </p>
-          </div>
+        {/* Team & Organigramme */}
+        <TeamSection />
 
-          <div className="p-8 rounded-2xl bg-gray-50 border border-gray-200">
-            <h3 className="text-xl font-bold text-gray-900 mb-3">Nos Engagements</h3>
-            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              Excellence cinématique, respect strict des plannings, transparence commerciale et créativité sans limites.
-            </p>
-          </div>
-        </div>
-
-        <div className="text-center pt-4">
-          <Link href="/contact" className="btn-framek-primary">
-            <span>Contacter l’agence FBCOM</span>
+        {/* Bottom CTA */}
+        <div className="text-center py-16">
+          <Link 
+            href="/contact" 
+            className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#00ACC5] hover:bg-[#1B3C68] text-white font-bold text-sm tracking-wide transition-all duration-300 shadow-[0_0_25px_rgba(0,172,197,0.4)] hover:scale-105"
+          >
+            <span>Échanger avec notre équipe</span>
             <ChevronRight className="w-4 h-4" />
           </Link>
         </div>
-
       </main>
 
       <Footer />

@@ -44,7 +44,7 @@ export default function IntroSection() {
           </div>
 
           <div className="border-l-2 border-[#00ACC5] pl-6">
-            <div className="text-xs uppercase tracking-wider font-semibold text-gray-500 mb-1">Années d'expérience</div>
+            <div className="text-xs uppercase tracking-wider font-semibold text-gray-500 mb-1">Années d&apos;expérience</div>
             <div className="text-4xl sm:text-5xl font-extrabold text-gray-900">10+</div>
           </div>
 
