@@ -1,16 +1,16 @@
+'use client';
+
+import React from 'react';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import ProjectsSection from '@/components/home/ProjectsSection';
-import { api } from '@/lib/api';
-
-export const metadata = {
-  title: 'Nos Réalisations & Projets — FBCOM',
-  description: 'Explorez nos productions audiovisuelles, événements d’envergure et créations motion design.',
-};
+import { useSite } from '@/context/SiteContext';
 
 export default function RealisationsPage() {
+  const { lang, theme } = useSite();
+
   return (
-    <div className="min-h-screen bg-white flex flex-col">
+    <div className="min-h-screen bg-transparent text-gray-900 dark:text-white flex flex-col transition-colors duration-300">
       <Navbar />
       <div className="pt-24 flex-1">
         <ProjectsSection />

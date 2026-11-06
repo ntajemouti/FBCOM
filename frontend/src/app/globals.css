@@ -1,22 +1,71 @@
-@import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-:root {
-  --primary: #00ACC5;
-  --primary-hover: #1B3C67;
-  --text: #555555;
-  --text-light: #888888;
-  --dark: #121212;
-  --border: #E5E7EB;
-  --bg-light: #F8F9FA;
-  --bg-white: #FFFFFF;
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *, .dark, .dark *));
+
+@layer base {
+  :root {
+    --primary: #00ACC5;
+    --primary-hover: #00D2ED;
+    --navy: #1B3C67;
+    --dark: #06080F;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FFFFFF;
+}
+
+html.dark {
+  background-color: #06080F;
+  color-scheme: dark;
 }
 
 body {
   font-family: 'Familjen Grotesk', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  color: #222222;
+  color: #1E293B;
   background-color: #FFFFFF;
   overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark body {
+  background-color: #06080F;
+  color: #F8FAFC;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* High contrast & sharp readability in Dark Mode */
+html.dark h1, 
+html.dark h2, 
+html.dark h3, 
+html.dark h4, 
+html.dark h5, 
+html.dark h6 {
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+html.dark strong,
+html.dark b {
+  color: #FFFFFF;
+}
+
+html.dark .section-bullet {
+  color: #E2E8F0;
+}
+
+html.dark .btn-framek {
+  color: #F8FAFC;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+html.dark .btn-framek:hover {
+  background-color: #00ACC5;
+  color: #FFFFFF;
+  border-color: #00ACC5;
+  box-shadow: 0 4px 15px rgba(0, 172, 197, 0.35);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -25,7 +74,7 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
 }
 
-/* Section Subtitle Bullet style (Framek dot) */
+/* Section Subtitle Bullet style */
 .section-bullet {
   display: inline-flex;
   align-items: center;
@@ -33,7 +82,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.8125rem;
   font-weight: 600;
   text-transform: lowercase;
-  color: #111111;
+  color: #334155;
   letter-spacing: 0.05em;
 }
 .section-bullet::before {
@@ -52,16 +101,19 @@ h1, h2, h3, h4, h5, h6 {
   gap: 0.5rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: #111111;
+  color: #0F172A;
   text-transform: lowercase;
-  transition: all 0.2s ease;
-  padding: 0.4rem 0.8rem;
+  transition: all 0.25s ease;
+  padding: 0.45rem 1rem;
   border-radius: 9999px;
-  background-color: #F3F4F6;
+  background-color: #F1F5F9;
+  border: 1px solid #E2E8F0;
 }
 .btn-framek:hover {
   background-color: #00ACC5;
   color: #FFFFFF;
+  border-color: #00ACC5;
+  box-shadow: 0 4px 15px rgba(0, 172, 197, 0.25);
 }
 .btn-framek:hover svg {
   transform: translateX(3px);
@@ -78,22 +130,25 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0.65rem 1.4rem;
   border-radius: 9999px;
   transition: all 0.25s ease;
+  box-shadow: 0 4px 20px rgba(0, 172, 197, 0.35);
 }
 .btn-framek-primary:hover {
   background-color: #1B3C67;
+  color: #FFFFFF;
   transform: translateY(-1px);
+  box-shadow: 0 6px 25px rgba(27, 60, 103, 0.4);
 }
 
 /* Service & Project hover video effect */
 .hover-video-card {
   position: relative;
   overflow: hidden;
-  border-radius: 1rem;
-  transition: all 0.3s ease;
+  border-radius: 1.25rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .hover-video-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 20px 40px -10px rgba(0, 172, 197, 0.2);
 }
 
 /* Continuous Marquee */
@@ -110,3 +165,20 @@ h1, h2, h3, h4, h5, h6 {
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+
+/* Hide all Next.js dev indicators, portals, badges, toasts, and watermarks */
+nextjs-portal,
+#nextjs-dev-indicator,
+[data-nextjs-dev-indicator],
+[data-nextjs-toast],
+.nextjs-toast-errors-parent,
+[data-nextjs-dialog-overlay],
+[data-nextjs-route-announcer] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+

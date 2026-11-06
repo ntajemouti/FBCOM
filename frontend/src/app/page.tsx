@@ -2,6 +2,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Hero from '@/components/home/Hero';
 import PartnersTicker from '@/components/home/PartnersTicker';
+import ScrollProgressBar from '@/components/ui/ScrollProgressBar';
 import IntroSection from '@/components/home/IntroSection';
 import ServicesSection from '@/components/home/ServicesSection';
 import ValuesSection from '@/components/home/ValuesSection';
@@ -22,12 +23,13 @@ export default async function HomePage() {
   ]);
 
   return (
-    <main className="min-h-screen bg-white text-gray-900">
+    <main className="min-h-screen bg-transparent text-gray-900 dark:text-white relative overflow-x-hidden transition-colors duration-300">
+      <ScrollProgressBar />
       <Navbar />
       <Hero />
       <PartnersTicker partners={partners} />
-      <IntroSection />
       <ServicesSection services={services} />
+      <IntroSection />
       <ValuesSection />
       <ProjectsSection />
       <TestimonialsSection />

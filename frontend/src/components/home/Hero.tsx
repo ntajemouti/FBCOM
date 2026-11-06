@@ -2,17 +2,18 @@
 
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
-import { 
-  ChevronRight, Sparkles, 
-  Video, Calendar, Award, CheckCircle2,
-  Volume2, VolumeX, Play
-} from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Sparkles, Volume2, VolumeX, ChevronRight, Video, Calendar } from 'lucide-react';
+import FullSectionLogoParticles from './FullSectionLogoParticles';
+import { useSite } from '@/context/SiteContext';
 
 export default function Hero() {
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const presentationSectionRef = useRef<HTMLElement>(null);
+  const logoAnchorRef = useRef<HTMLDivElement>(null);
+  const { t } = useSite();
 
-  // In-place Audio Toggle directly on the native HTML5 video element
   const toggleSound = () => {
     if (videoRef.current) {
       const nextMuted = !videoRef.current.muted;
@@ -23,17 +24,11 @@ export default function Hero() {
 
   return (
     <>
-      {/* ========================================================
-          1. VIDÉO HERO 100% LARGEUR (CHADA L'3ORD) - MOITIÉ DE L'ÉCRAN MOBILE (~50VH)
-          - Sur mobile : prend la moitié de l'écran (~48-50vh) pour un équilibre parfait
-          - Format pleine largeur (w-full) adapté à 100% à l'écran du téléphone
-          - Vidéo 100% visible, claire, nette, HD 1080p sans AUCUN rognage
-          - Bouton du son discret en bas à droite (icône transparente grise)
-          ======================================================== */}
-      <section className="relative w-full h-[48vh] sm:h-[70vh] lg:h-[85vh] min-h-[260px] bg-black overflow-hidden flex items-center justify-center select-none pt-12 sm:pt-0">
+      {/* 1. HERO PLEIN ÉCRAN IMMERSIF (100SVH / 100DVH BORD À BORD) */}
+      <section className="relative w-full h-screen h-[100svh] min-h-[580px] bg-black overflow-hidden flex items-center justify-center select-none">
         
-        {/* Conteneur vidéo 100% largeur */}
-        <div className="relative w-full h-full flex items-center justify-center bg-black overflow-hidden">
+        {/* Vidéo de fond en plein écran object-cover sans marges ni bordures */}
+        <div className="absolute inset-0 w-full h-full">
           <video
             ref={videoRef}
             src="/videos/hero.mp4"
@@ -42,122 +37,134 @@ export default function Hero() {
             muted={isMuted}
             playsInline
             preload="auto"
-            className="w-full h-full object-contain sm:object-cover aspect-video transition-opacity duration-500"
+            className="w-full h-full object-cover transition-opacity duration-700"
           />
 
-          {/* Dégradé cinématographique léger */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20 pointer-events-none" />
+          {/* Dégradés cinématiques subtils pour intégration harmonieuse */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/60 pointer-events-none z-10" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#00ACC5]/5 rounded-full blur-[170px] pointer-events-none z-10" />
+        </div>
 
-          {/* Bouton du son discret en bas à droite */}
-          <div className="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 z-30">
-            <button
-              onClick={toggleSound}
-              className="pointer-events-auto w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-neutral-900/60 hover:bg-neutral-800/80 text-white/80 hover:text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 shadow-xl hover:scale-110 active:scale-95 group"
-              title={isMuted ? 'Activer le son' : 'Couper le son'}
-              aria-label={isMuted ? 'Activer le son' : 'Couper le son'}
-            >
-              {!isMuted ? (
-                <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#00ACC5] transition-transform group-hover:scale-110 animate-pulse" />
-              ) : (
-                <VolumeX className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 transition-transform group-hover:scale-110" />
-              )}
-            </button>
+        {/* Bouton du son discret en bas à droite */}
+        <div className="absolute bottom-6 right-6 sm:bottom-8 sm:right-8 z-30">
+          <button
+            onClick={toggleSound}
+            className="pointer-events-auto w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-neutral-900/85 hover:bg-neutral-800 text-white/90 hover:text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 shadow-2xl hover:scale-110 active:scale-95 group cursor-pointer"
+            title={isMuted ? t.hero.soundOn : t.hero.soundOff}
+            aria-label={isMuted ? t.hero.soundOn : t.hero.soundOff}
+          >
+            {!isMuted ? (
+              <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#00ACC5] transition-transform group-hover:scale-110 animate-pulse" />
+            ) : (
+              <VolumeX className="w-4 h-4 sm:w-5 sm:h-5 text-white/80 transition-transform group-hover:scale-110" />
+            )}
+          </button>
+        </div>
+
+        {/* Indicateur de défilement épuré centré en bas */}
+        <div className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-30 pointer-events-none flex flex-col items-center select-none opacity-80 transition-opacity hover:opacity-100">
+          <div className="w-5 h-8 rounded-full border border-white/40 flex items-start justify-center p-1 bg-black/30 backdrop-blur-md shadow-lg">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#00ACC5] animate-bounce" />
           </div>
         </div>
 
-        {/* Transition fluide vers la section suivante */}
-        <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-neutral-950 to-transparent pointer-events-none" />
+        {/* Transition douce vers la section suivante */}
+        <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-white dark:from-[#06080F] via-white/60 dark:via-[#06080F]/60 to-transparent pointer-events-none z-10 transition-colors duration-300" />
       </section>
 
-      {/* ========================================================
-          2. SECTION DE PRÉSENTATION PLACÉE SOUS LA VIDÉO
-          (Titre fort, texte de positionnement, CTAs et chiffres clés)
-          ======================================================== */}
-      <section className="bg-neutral-950 text-white py-14 sm:py-20 border-b border-neutral-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 2. SECTION UNIFIÉE HAUT DE GAMME : SLOGAN FBCOM & LOGO POINTILLISME INTERACTIF */}
+      <section 
+        ref={presentationSectionRef}
+        className="relative bg-white dark:bg-[#06080F] text-gray-900 dark:text-white py-16 sm:py-24 lg:py-28 overflow-hidden border-b border-gray-100 dark:border-white/10 transition-colors duration-300"
+      >
+        {/* Canvas de logo permanent en particules et dispersion fluide (z-0) */}
+        <FullSectionLogoParticles
+          containerRef={presentationSectionRef}
+          anchorRef={logoAnchorRef}
+          logoSrc="/logo-fbcom.png"
+        />
 
-          {/* CONTENU PRINCIPAL : TITRE, TEXTE & CTAS */}
-          <div className="max-w-4xl mx-auto text-center mb-16">
+        {/* Reflets de lumière ambiants très doux et élégants */}
+        <div className="absolute -top-32 -left-32 w-[550px] h-[550px] bg-[#00ACC5]/5 dark:bg-[#00ACC5]/10 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute -bottom-36 -right-36 w-[600px] h-[600px] bg-[#1B3C67]/5 dark:bg-[#1B3C67]/15 rounded-full blur-[150px] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-sky-100/25 dark:bg-sky-950/20 rounded-full blur-[160px] pointer-events-none" />
+
+        {/* Conteneur large sans marges excessives */}
+        <div className="w-full px-5 sm:px-8 md:px-12 lg:px-14 xl:px-16 2xl:px-24 relative z-10 pointer-events-auto">
+          
+          {/* GRILLE 2 COLONNES */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-center mb-16 lg:mb-20">
             
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00ACC5]/15 border border-[#00ACC5]/30 text-[#00ACC5] text-xs font-bold uppercase tracking-wider mb-6">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>100% Réalisations Réelles • FBCOM SARL AU • Casablanca</span>
-            </div>
-
-            {/* Titre fort */}
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
-              L’art de valoriser vos projets <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-[#00ACC5]">
-                en vidéo & événements
-              </span>
-            </h2>
-
-            {/* Paragraphe descriptif */}
-            <p className="text-base sm:text-xl text-neutral-300 leading-relaxed max-w-3xl mx-auto mb-10 font-normal">
-              FBCOM conçoit, produit et réalise vos films institutionnels, spots publicitaires, 
-              couvertures d’événements et animations motion design au Maroc avec une exigence créative 
-              et technique de haut niveau.
-            </p>
-
-            {/* Boutons d'action */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-[#00ACC5] hover:bg-[#1B3C67] text-white font-bold text-sm tracking-wide transition-all duration-300 shadow-[0_0_25px_rgba(0,172,197,0.4)] hover:scale-105 group"
-              >
-                <Sparkles className="w-4 h-4" />
-                <span>Contacter l’agence</span>
-                <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-
-              <Link
-                href="/realisations"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white text-gray-900 hover:bg-[#00ACC5] hover:text-white font-bold text-sm tracking-wide transition-all duration-300 shadow-xl hover:scale-105 group"
-              >
-                <Play className="w-4 h-4 fill-current transition-transform group-hover:scale-110" />
-                <span>Explorer nos réalisations</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* 4 CARTES STATISTIQUES LISIBLES ET AÉRÉES */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-            <div className="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 hover:border-[#00ACC5]/50 transition-all text-left">
-              <div className="text-xs text-[#00ACC5] font-semibold uppercase tracking-wider mb-2 flex items-center justify-between">
-                <span>Production</span>
-                <Video className="w-4 h-4" />
+            {/* COLONNE GAUCHE — TITRE ASASI, SLOGAN & PRÉSENTATION INSTITUTIONNELLE */}
+            <motion.div 
+              initial={{ opacity: 0, y: 35 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-7 xl:col-span-6 flex flex-col justify-center text-left"
+            >
+              
+              {/* Slogan officiel en signature subtile et soignée */}
+              <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold tracking-[0.22em] text-[#00ACC5] uppercase mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00ACC5]" />
+                <span>{t.hero.slogan}</span>
               </div>
-              <div className="text-3xl font-black text-white">600+</div>
-              <div className="text-xs text-neutral-400 mt-1">Films & Vidéos réalisés</div>
+
+              {/* Titre Principal (3ONWAN ASASI) fort, prestigieux et percutant */}
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] xl:text-[48px] font-black text-[#0B1528] dark:text-white tracking-tight leading-[1.12] mb-6">
+                {t.hero.titlePart1} <br className="hidden sm:inline" />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1B3C67] via-[#00ACC5] to-[#007A8C] dark:from-[#9BDFF8] dark:via-[#00ACC5] dark:to-[#439EB1]">
+                  {t.hero.titlePart2}
+                </span>
+              </h1>
+
+              {/* Présentation professionnelle */}
+              <p className="text-base sm:text-lg text-slate-700 dark:text-slate-100 leading-relaxed mb-4 font-normal">
+                {t.hero.desc1}
+              </p>
+
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-200 leading-relaxed mb-6 font-normal">
+                {t.hero.desc2}
+              </p>
+
+              {/* 3 Piliers de Crédibilité */}
+              <div className="grid grid-cols-3 gap-3 sm:gap-6 py-4 my-1 border-y border-slate-200/80 dark:border-white/10 mb-7 max-w-xl">
+                <div>
+                  <div className="text-xl sm:text-2xl font-black text-[#1B3C67] dark:text-[#9BDFF8] tracking-tight">{t.hero.stat1Value}</div>
+                  <div className="text-xs text-slate-600 dark:text-slate-200 font-semibold">{t.hero.stat1Label}</div>
+                </div>
+                <div>
+                  <div className="text-xl sm:text-2xl font-black text-[#00ACC5] tracking-tight">{t.hero.stat2Value}</div>
+                  <div className="text-xs text-slate-600 dark:text-slate-200 font-semibold">{t.hero.stat2Label}</div>
+                </div>
+                <div>
+                  <div className="text-xl sm:text-2xl font-black text-[#0B1528] dark:text-white tracking-tight">{t.hero.stat3Value}</div>
+                  <div className="text-xs text-slate-600 dark:text-slate-200 font-semibold">{t.hero.stat3Label}</div>
+                </div>
+              </div>
+
+              {/* Bouton d'action */}
+              <div>
+                <Link
+                  href="/realisations"
+                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#1B3C67] hover:bg-[#00ACC5] dark:bg-[#00ACC5] dark:hover:bg-[#1B3C67] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300 shadow-md hover:shadow-xl hover:scale-105 active:scale-95 group cursor-pointer"
+                >
+                  <Video className="w-4 h-4 text-white" />
+                  <span>{t.nav.projects}</span>
+                  <ChevronRight className="w-4 h-4 text-white transition-transform group-hover:translate-x-1" />
+                </Link>
+              </div>
+
+            </motion.div>
+
+            {/* COLONNE DROITE — ANCRE POUR LE LOGO INTERACTIF PERMANENT */}
+            <div className="lg:col-span-5 xl:col-span-6 flex items-center justify-center relative min-h-[340px] sm:min-h-[420px] lg:min-h-[500px]">
+              <div
+                ref={logoAnchorRef}
+                className="w-full max-w-[440px] sm:max-w-[480px] lg:max-w-[540px] aspect-[4/3] relative pointer-events-none"
+              />
             </div>
 
-            <div className="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 hover:border-[#00ACC5]/50 transition-all text-left">
-              <div className="text-xs text-[#00ACC5] font-semibold uppercase tracking-wider mb-2 flex items-center justify-between">
-                <span>Événementiel</span>
-                <Calendar className="w-4 h-4" />
-              </div>
-              <div className="text-3xl font-black text-white">10+ ans</div>
-              <div className="text-xs text-neutral-400 mt-1">Au service des marques</div>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 hover:border-[#00ACC5]/50 transition-all text-left">
-              <div className="text-xs text-[#00ACC5] font-semibold uppercase tracking-wider mb-2 flex items-center justify-between">
-                <span>Équipe</span>
-                <Award className="w-4 h-4" />
-              </div>
-              <div className="text-3xl font-black text-white">42+</div>
-              <div className="text-xs text-neutral-400 mt-1">Experts & Techniciens</div>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 hover:border-[#00ACC5]/50 transition-all text-left">
-              <div className="text-xs text-[#00ACC5] font-semibold uppercase tracking-wider mb-2 flex items-center justify-between">
-                <span>Authenticité</span>
-                <CheckCircle2 className="w-4 h-4" />
-              </div>
-              <div className="text-3xl font-black text-[#00ACC5]">100%</div>
-              <div className="text-xs text-neutral-400 mt-1">Projets Réels Réalisés</div>
-            </div>
           </div>
 
         </div>
