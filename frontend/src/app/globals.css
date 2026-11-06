@@ -1,34 +1,71 @@
-@import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
 @import "tailwindcss";
 
-:root {
-  /* Strict FBCOM Official Brand Identity extracted from logo */
-  --fbcom-navy: #1B3C68;
-  --fbcom-cyan: #00ACC5;
-  --fbcom-cyan-glow: rgba(0, 172, 197, 0.4);
-  --fbcom-midnight: #060911;
-  --fbcom-surface: #0C1322;
-  --fbcom-surface-border: rgba(0, 172, 197, 0.2);
-  
-  --primary: #1B3C68;
-  --primary-accent: #00ACC5;
-  --text-dark: #E2E8F0;
-  --text-muted: #94A3B8;
-  --bg-dark: #060911;
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *, .dark, .dark *));
+
+@layer base {
+  :root {
+    --primary: #00ACC5;
+    --primary-hover: #00D2ED;
+    --navy: #1B3C67;
+    --dark: #06080F;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FFFFFF;
+}
+
+html.dark {
+  background-color: #06080F;
+  color-scheme: dark;
 }
 
 body {
   font-family: 'Familjen Grotesk', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  color: #E2E8F0;
-  background-color: #060911;
+  color: #1E293B;
+  background-color: #FFFFFF;
   overflow-x: hidden;
-  selection-background-color: #00ACC5;
-  selection-color: #FFFFFF;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-::selection {
-  background: #00ACC5;
+html.dark body {
+  background-color: #06080F;
+  color: #F8FAFC;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* High contrast & sharp readability in Dark Mode */
+html.dark h1, 
+html.dark h2, 
+html.dark h3, 
+html.dark h4, 
+html.dark h5, 
+html.dark h6 {
   color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+html.dark strong,
+html.dark b {
+  color: #FFFFFF;
+}
+
+html.dark .section-bullet {
+  color: #E2E8F0;
+}
+
+html.dark .btn-framek {
+  color: #F8FAFC;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+html.dark .btn-framek:hover {
+  background-color: #00ACC5;
+  color: #FFFFFF;
+  border-color: #00ACC5;
+  box-shadow: 0 4px 15px rgba(0, 172, 197, 0.35);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -37,20 +74,16 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
 }
 
-.font-mono-tech {
-  font-family: 'JetBrains Mono', monospace;
-}
-
-/* Section Subtitle Bullet style (FBCOM orbital dot) */
+/* Section Subtitle Bullet style */
 .section-bullet {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #00ACC5;
-  letter-spacing: 0.15em;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: lowercase;
+  color: #334155;
+  letter-spacing: 0.05em;
 }
 .section-bullet::before {
   content: '';
@@ -62,30 +95,61 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 0 10px #00ACC5;
 }
 
-/* Futuristic Cinema Glass Card */
-.cinema-glass {
-  background: rgba(12, 19, 34, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 172, 197, 0.18);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+/* Button style with chevron */
+.btn-framek {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #0F172A;
+  text-transform: lowercase;
+  transition: all 0.25s ease;
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  background-color: #F1F5F9;
+  border: 1px solid #E2E8F0;
+}
+.btn-framek:hover {
+  background-color: #00ACC5;
+  color: #FFFFFF;
+  border-color: #00ACC5;
+  box-shadow: 0 4px 15px rgba(0, 172, 197, 0.25);
+}
+.btn-framek:hover svg {
+  transform: translateX(3px);
 }
 
-.cinema-glass-hover {
+.btn-framek-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: #00ACC5;
+  padding: 0.65rem 1.4rem;
+  border-radius: 9999px;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 20px rgba(0, 172, 197, 0.35);
+}
+.btn-framek-primary:hover {
+  background-color: #1B3C67;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 25px rgba(27, 60, 103, 0.4);
+}
+
+/* Service & Project hover video effect */
+.hover-video-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.cinema-glass-hover:hover {
-  border-color: rgba(0, 172, 197, 0.5);
-  box-shadow: 0 0 30px rgba(0, 172, 197, 0.2), 0 20px 40px rgba(0, 0, 0, 0.8);
-  transform: translateY(-2px);
-}
-
-/* Cinema Viewfinder HUD Reticle */
-.viewfinder-corner {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border-color: #00ACC5;
+.hover-video-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -10px rgba(0, 172, 197, 0.2);
 }
 
 /* Continuous Marquee */
@@ -103,17 +167,19 @@ h1, h2, h3, h4, h5, h6 {
   animation-play-state: paused;
 }
 
-/* Custom Cinema Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
+/* Hide all Next.js dev indicators, portals, badges, toasts, and watermarks */
+nextjs-portal,
+#nextjs-dev-indicator,
+[data-nextjs-dev-indicator],
+[data-nextjs-toast],
+.nextjs-toast-errors-parent,
+[data-nextjs-dialog-overlay],
+[data-nextjs-route-announcer] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
-::-webkit-scrollbar-track {
-  background: #060911;
-}
-::-webkit-scrollbar-thumb {
-  background: #1B3C68;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #00ACC5;
-}
+

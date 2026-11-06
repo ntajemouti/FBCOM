@@ -2,11 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { 
-  Calendar, Layers, Megaphone, Video, 
-  Palette, ChevronRight, CheckCircle2, Sparkles,
-  ArrowUpRight
-} from 'lucide-react';
+import Image from 'next/image';
+import { motion } from 'framer-motion';
+import { Service } from '@/types';
+import { ChevronRight } from 'lucide-react';
+import { useSite } from '@/context/SiteContext';
 
 export const OFFICIAL_SERVICES = [
   {
@@ -91,142 +91,118 @@ export const OFFICIAL_SERVICES = [
   }
 ];
 
-export default function ServicesSection() {
-  const [activeTab, setActiveTab] = useState<number>(0);
-  const activeService = OFFICIAL_SERVICES[activeTab];
+export default function ServicesSection({ services }: Props) {
+  const { t, lang } = useSite();
+
+  // Vimeo preview IDs matching the theme demo
+  const vimeoPreviews = [
+    'https://player.vimeo.com/video/1153954088?background=1&autoplay=1&loop=1&muted=1',
+    'https://player.vimeo.com/video/1153973699?background=1&autoplay=1&loop=1&muted=1',
+    'https://player.vimeo.com/video/1088965267?background=1&autoplay=1&loop=1&muted=1',
+    'https://player.vimeo.com/video/1153954088?background=1&autoplay=1&loop=1&muted=1',
+    'https://player.vimeo.com/video/1153973699?background=1&autoplay=1&loop=1&muted=1',
+  ];
 
   return (
-    <section id="services" className="relative py-24 bg-[#060911] text-white border-b border-[#00ACC5]/20 overflow-hidden">
-      
-      {/* Background glow */}
-      <div className="absolute top-1/2 left-0 w-72 h-72 bg-[#00ACC5]/10 rounded-full filter blur-[100px] pointer-events-none" />
+    <section className="py-24 bg-transparent text-gray-900 dark:text-white relative overflow-hidden transition-colors duration-300">
+      {/* Subtle ambient light reflections */}
+      <div className="absolute top-1/4 -right-48 w-[450px] h-[450px] bg-[#00ACC5]/5 dark:bg-[#00ACC5]/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-1/4 -left-48 w-[450px] h-[450px] bg-[#1B3C67]/5 dark:bg-[#1B3C67]/15 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 pb-8 border-b border-white/10">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00ACC5]/15 border border-[#00ACC5]/30 text-[#00ACC5] text-xs font-bold uppercase tracking-wider mb-4">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Expertises & Pôles de Compétences</span>
-            </div>
-            
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
-              Nos 5 Domaines d’Intervention <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-100 to-[#00ACC5]">
-                Une Prise en Charge Globale
-              </span>
-            </h2>
-          </div>
-
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#1B3C68] hover:bg-[#00ACC5] text-white text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-md group border border-[#00ACC5]/40"
-          >
-            <span>Voir tous les services</span>
-            <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+        {/* Header line */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="flex items-center justify-between mb-8"
+        >
+          <div className="section-bullet">{t.services.bullet}</div>
+          <Link href="/services" className="btn-framek">
+            <span>{t.services.allServices}</span>
+            <ChevronRight className="w-3.5 h-3.5" />
           </Link>
-        </div>
+        </motion.div>
 
-        {/* Interactive Master Services Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Left Column: 5 Service Selector Tabs */}
-          <div className="lg:col-span-5 space-y-3">
-            {OFFICIAL_SERVICES.map((s, idx) => {
-              const Icon = s.icon;
-              const isActive = activeTab === idx;
-              return (
-                <button
-                  key={s.id}
-                  onClick={() => setActiveTab(idx)}
-                  className={`w-full text-left p-5 rounded-2xl border transition-all duration-300 flex items-center justify-between group ${
-                    isActive
-                      ? 'bg-gradient-to-r from-[#1B3C68]/90 to-[#00ACC5]/30 border-[#00ACC5] shadow-[0_0_25px_rgba(0,172,197,0.25)] translate-x-1'
-                      : 'bg-[#0B1220]/70 border-white/10 hover:border-white/30 hover:bg-[#0E1726]'
-                  }`}
-                >
-                  <div className="flex items-center gap-4">
-                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all ${
-                      isActive 
-                        ? 'bg-[#00ACC5] text-white shadow-[0_0_15px_#00ACC5]' 
-                        : 'bg-white/5 text-slate-400 group-hover:text-white'
-                    }`}>
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <span className="text-[11px] font-mono-tech text-[#00ACC5] font-bold block">
-                        {s.number} / SERVICE
-                      </span>
-                      <h4 className="text-base font-bold text-white group-hover:text-cyan-200 transition-colors">
-                        {s.shortTitle}
-                      </h4>
-                    </div>
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-14"
+        >
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-3">
+            {t.services.title}
+          </h2>
+          <p className="text-slate-600 dark:text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed font-normal">
+            {t.services.subtitle}
+          </p>
+        </motion.div>
+
+        {/* Services Grid (responsive for 5 services) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.map((s, idx) => {
+            const itemTitle = t.services.items[idx]?.title || s.title;
+            const itemDesc = t.services.items[idx]?.desc || s.description;
+            const itemCategory = t.services.items[idx]?.category || `Pôle 0${idx + 1}`;
+
+            return (
+              <motion.div
+                key={s.id || idx}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.7, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
+                className={`bg-white dark:bg-[#0B111E] rounded-2xl overflow-hidden border border-gray-200 dark:border-white/10 hover:border-[#00ACC5] dark:hover:border-[#00ACC5] hover-video-card flex flex-col group transition-all duration-300 shadow-sm dark:shadow-[0_4px_20px_rgba(0,0,0,0.4)] hover:shadow-xl ${
+                  idx === 3 || idx === 4 ? 'lg:col-span-1' : ''
+                }`}
+              >
+                {/* Image & Hover Video container */}
+                <div className="relative h-52 w-full bg-slate-900 overflow-hidden">
+                  {s.cover_image && (
+                    <Image
+                      src={s.cover_image}
+                      alt={itemTitle}
+                      fill
+                      className="object-cover transition-opacity duration-300 group-hover:opacity-0"
+                    />
+                  )}
+                  {/* Looping video iframe on hover */}
+                  <iframe
+                    src={vimeoPreviews[idx % vimeoPreviews.length]}
+                    className="w-full h-full object-cover pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen"
+                  />
+                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-[#00D2ED] text-[10px] font-bold uppercase tracking-wider border border-white/10">
+                    {itemCategory}
+                  </div>
+                </div>
+
+                {/* Body */}
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-base sm:text-lg font-bold uppercase tracking-tight text-gray-900 dark:text-white mb-2 group-hover:text-[#00ACC5] transition-colors leading-snug">
+                      {itemTitle}
+                    </h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-200 leading-relaxed line-clamp-3 mb-4 font-normal">
+                      {itemDesc}
+                    </p>
                   </div>
 
-                  <ArrowUpRight className={`w-4 h-4 transition-transform ${
-                    isActive ? 'text-[#00ACC5] translate-x-0.5 -translate-y-0.5' : 'text-slate-500 opacity-60'
-                  }`} />
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Right Column: Detailed Interactive Showcase Card */}
-          <div className="lg:col-span-7">
-            <div className="p-8 sm:p-10 rounded-3xl cinema-glass border border-[#00ACC5]/40 shadow-[0_20px_60px_rgba(0,0,0,0.8)] relative overflow-hidden">
-              
-              {/* Service Number Watermark */}
-              <div className="absolute top-4 right-8 text-8xl font-black text-white/[0.04] select-none pointer-events-none font-mono-tech">
-                {activeService.number}
-              </div>
-
-              {/* Tag / Highlight */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#00ACC5]/20 text-[#00ACC5] text-xs font-mono-tech font-bold uppercase tracking-wider mb-4">
-                <span>{activeService.highlight}</span>
-              </div>
-
-              <h3 className="text-2xl sm:text-3xl font-black text-white mb-3">
-                {activeService.title}
-              </h3>
-
-              <p className="text-sm font-semibold text-cyan-200 mb-6 italic">
-                « {activeService.tagline} »
-              </p>
-
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-8">
-                {activeService.description}
-              </p>
-
-              {/* Deliverables Checklist */}
-              <div className="space-y-3 pt-6 border-t border-white/10 mb-8">
-                <h5 className="text-xs font-mono-tech uppercase tracking-widest text-[#00ACC5] font-bold">
-                  LIVRABLES & PRESTATIONS COUVERTES :
-                </h5>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                  {activeService.deliverables.map((item, i) => (
-                    <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
-                      <CheckCircle2 className="w-4 h-4 text-[#00ACC5] shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
+                  <Link
+                    href="/services"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#00ACC5] hover:text-[#1B3C67] dark:hover:text-[#38BDF8] transition-colors pt-3 border-t border-gray-100 dark:border-white/10"
+                  >
+                    <span>{lang === 'fr' ? 'En savoir plus' : 'Learn more'}</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
-              </div>
-
-              {/* CTA Action */}
-              <div className="flex items-center gap-4">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#00ACC5] hover:bg-[#1B3C68] text-white text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-[0_0_20px_rgba(0,172,197,0.4)]"
-                >
-                  <span>Demander un échange pour ce service</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-
-            </div>
-          </div>
-
+              </motion.div>
+            );
+          })}
         </div>
 
       </div>

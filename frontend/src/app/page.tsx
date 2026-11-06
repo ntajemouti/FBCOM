@@ -2,8 +2,8 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Hero from '@/components/home/Hero';
 import PartnersTicker from '@/components/home/PartnersTicker';
-import ThreeCameraViewer from '@/components/camera/ThreeCameraViewer';
-import BrandStorySection from '@/components/home/BrandStorySection';
+import ScrollProgressBar from '@/components/ui/ScrollProgressBar';
+import IntroSection from '@/components/home/IntroSection';
 import ServicesSection from '@/components/home/ServicesSection';
 import EquipmentSection from '@/components/home/EquipmentSection';
 import ProjectsSection from '@/components/home/ProjectsSection';
@@ -20,14 +20,14 @@ export default async function HomePage() {
   const partners = await api.getPartners();
 
   return (
-    <main className="min-h-screen bg-[#060911] text-[#E2E8F0]">
+    <main className="min-h-screen bg-transparent text-gray-900 dark:text-white relative overflow-x-hidden transition-colors duration-300">
+      <ScrollProgressBar />
       <Navbar />
       <Hero />
       <PartnersTicker partners={partners} />
-      <ThreeCameraViewer />
-      <BrandStorySection />
-      <ServicesSection />
-      <EquipmentSection />
+      <ServicesSection services={services} />
+      <IntroSection />
+      <ValuesSection />
       <ProjectsSection />
       <TeamSection />
       <CtaBanner />

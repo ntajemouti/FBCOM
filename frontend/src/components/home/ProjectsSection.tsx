@@ -1,283 +1,245 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { 
-  ChevronRight, Play, X, Sparkles, Building
-} from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Play, X } from 'lucide-react';
+import { useSite } from '@/context/SiteContext';
 
-export const REAL_REFERENCES = [
+interface ProjectItem {
+  id: string;
+  title: string;
+  client: string;
+  year: string;
+  category: string;
+  poster: string;
+  youtubeId?: string;
+  description: string;
+  services: string[];
+}
+
+const FBCOM_VIDEOS: ProjectItem[] = [
   {
-    id: 1,
-    title: 'XIXᵉ Congrès Mondial de l’Eau — Marrakech 2025',
-    category: 'Production Audiovisuelle & 3D',
-    client: 'Ministère de l’Équipement et de l’Eau & DGE',
-    year: '2025',
-    description: 'Production intégrale d’un film promotionnel et institutionnel de prestige à l’occasion du XIXᵉ Congrès Mondial de l’Eau à Marrakech.',
-    youtubeId: 'KoRJ7JxoUMc',
-    highlight: 'Événement Mondial Majeur'
-  },
-  {
-    id: 2,
-    title: '23ᵉ Campagne Nationale & Plateforme GISSR AMANE',
-    category: 'Campagne Digitale & TV',
-    client: 'Ministère de la Solidarité & UNFPA',
-    year: '2025',
-    description: 'Conception et réalisation de la campagne nationale de lutte contre la violence à l’égard des femmes et capsule 3D immersive pour le lancement de GISSR AMANE.',
-    youtubeId: 'kPP8Mh8Dz8w',
-    highlight: 'Portée Citoyenne & Impact National'
-  },
-  {
-    id: 3,
-    title: 'Émission Officielle “AJI N’Dakrou” & Rencontres CESE',
-    category: 'Production Audiovisuelle',
-    client: 'Conseil Économique, Social et Environnemental (CESE)',
+    id: 'amdie',
+    title: 'AMDIE — Le Maroc, Terre d’Avenir et d’Investissement',
+    client: 'AMDIE Maroc',
     year: '2024',
-    description: 'Production exécutive du 3ᵉ numéro de l’émission de débat public “AJI N’Dakrou” et organisation logistique des rencontres institutionnelles du CESE.',
+    category: 'Film Institutionnel',
+    poster: '/posters/amdie-demo-poster.jpg',
     youtubeId: '6qX-adG06iQ',
-    highlight: 'Débat Institutionnel & TV'
+    description: 'Un film institutionnel d’envergure conçu pour sublimer la dynamique économique et industrielle du Royaume. Alliant narration percutante, prises de vue aériennes et habillage graphique soigné, cette production positionne le Maroc comme une destination d’investissement incontournable sur l’échiquier mondial.',
+    services: ['Conception & Scénarisation', 'Prises de Vue Aériennes & Sol', 'Motion Graphics', 'Voix Off Institutionnelle']
   },
   {
-    id: 4,
-    title: 'Capsules Motion Design en 3 Dialectes & Spot Radio 3D',
-    category: 'Motion Design & 3D',
-    client: 'Ministère de la Justice',
-    year: '2024',
-    description: 'Conception de capsules didactiques en motion design déclinées en 3 dialectes, enregistrement voix-off multilingue, double langage des signes et capsule 3D.',
-    youtubeId: '4qy-h4p7KhQ',
-    highlight: 'Inclusion & Vulgarisation Citoyenne'
-  },
-  {
-    id: 5,
-    title: 'Achat d’Espaces Publicitaires & Diffusion Stratégique',
-    category: 'Communication & Médias',
-    client: 'Royal Air Maroc (RAM) & ADD',
-    year: '2024-2025',
-    description: 'Plan média, achat d’espaces publicitaires et pilotage de campagnes de visibilité pour le compte de la compagnie nationale RAM et de l’Agence de Développement du Digital.',
-    youtubeId: 'JKyLQNJw0LI',
-    highlight: 'Campagnes d’Envergure Internationale'
-  },
-  {
-    id: 6,
-    title: 'Morocco Awards 2022 — Cérémonie du Football Marocain',
-    category: 'Événementiel & Branding',
-    client: 'DUSHOW Maroc',
-    year: '2022',
-    description: 'Stratégie globale de communication, charte graphique exclusive et déploiement de la communication digitale pour la grande soirée des trophées du football.',
-    youtubeId: '6MBRdawJcNo',
-    highlight: 'Gala Sportif & Événementiel de Prestige'
-  },
-  {
-    id: 7,
-    title: 'Plateau TV Live Broadcast & Régie Multicaméras',
-    category: 'Production Audiovisuelle',
-    client: 'Festival National du Film',
+    id: 'mansektouche',
+    title: 'Campagne Nationale « Mansektouche » — Mobilisation Citoyenne',
+    client: 'Ministère de la Solidarité (MSISF)',
     year: '2023',
-    description: 'Mise en place d’un plateau de télévision en direct avec régie multicaméras HD, son broadcast et diffusion en temps réel lors du Festival National du Film.',
-    youtubeId: 'KoRJ7JxoUMc',
-    highlight: 'Couverture Culturelle & Direct TV'
+    category: 'Campagne Digitale & TV',
+    poster: '/posters/mansektouche-20-poster.jpg',
+    youtubeId: 'kPP8Mh8Dz8w',
+    description: 'Un spot puissant et percutant conçu pour toucher les consciences et susciter l’action collective contre la violence faite aux femmes. Porté par une réalisation sensible et un message universel, ce dispositif a été diffusé à grande échelle sur les chaînes de télévision nationales et les plateformes numériques.',
+    services: ['Production Exécutive', 'Réalisation Publicitaire', 'Mixage Broadcast TV', 'Déclinaisons Réseaux Sociaux']
   },
   {
-    id: 8,
-    title: 'Visioconférence Internationale & Régie Hybride',
-    category: 'Événementiel & Régie',
-    client: 'LABA Groupe — Journée de l’Environnement',
-    year: '2022',
-    description: 'Régie audiovisuelle complète, captation, visioconférence interactive sécurisée et support technique garanti pour la Journée Mondiale de l’Environnement.',
-    youtubeId: '6qX-adG06iQ',
-    highlight: 'Régie Hybride & Technique Connectée'
+    id: 'campagne21',
+    title: 'Lancement Officiel de la 21ᵉ Campagne Nationale (#نبلغوا_جميع)',
+    client: 'Ministère de la Solidarité (MSISF)',
+    year: '2023',
+    category: 'Couverture Événementielle',
+    poster: '/posters/lancement-campagne-21-poster.jpg',
+    youtubeId: 'JKyLQNJw0LI',
+    description: 'Une régie événementielle et audiovisuelle complète pour la cérémonie officielle de lancement à Rabat. De la captation multicaméras en direct à la diffusion des allocutions ministérielles, l’événement a bénéficié d’une restitution express en vidéo pour une diffusion presse et médias instantanée.',
+    services: ['Régie Technique Plénière', 'Captation Multicaméras Live', 'Film Récapitulatif Express', 'Photographie Institutionnelle']
+  },
+  {
+    id: 'entraide',
+    title: 'Entraide Nationale — Spot TV National de Sensibilisation',
+    client: 'Entraide Nationale',
+    year: '2024',
+    category: 'Spot Publicitaire & TV',
+    poster: 'https://i.ytimg.com/vi/4qy-h4p7KhQ/hqdefault.jpg',
+    youtubeId: '4qy-h4p7KhQ',
+    description: 'Création d’un spot publicitaire et citoyen à forte résonance sociale. Un scénario percutant, une direction artistique soignée et un sound design immersif au service de la sensibilisation aux actions de l’Entraide Nationale sur l’ensemble du territoire marocain.',
+    services: ['Scénarisation & Storyboarding', 'Tournage Caméras Cinéma', 'Étalonnage Couleur', 'Sound Design']
+  },
+  {
+    id: 'salma-tazi',
+    title: 'Entretien Institutionnel & Réalisations — Direction de la Femme',
+    client: 'Ministère de la Solidarité (MSISF)',
+    year: '2023',
+    category: 'Production Audiovisuelle & Studio TV',
+    poster: '/posters/salma-tazi-bestoff-poster.jpg',
+    youtubeId: 'iMZYllUguro',
+    description: 'Production exécutive intégrale, éclairage studio trois points, captation sonore HF et réalisation du format institutionnel de restitution des réalisations de la Direction de la Femme.',
+    services: ['Production Studio 4K', 'Éclairage Trois Points', 'Captation Sonore HF Broadcast', 'Montage & Habillage Graphique']
   }
 ];
 
 export default function ProjectsSection() {
-  const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<string>('TOUS');
-
-  const categories = [
-    'TOUS', 
-    'Production Audiovisuelle', 
-    'Campagne Digitale & TV', 
-    'Motion Design & 3D', 
-    'Événementiel & Branding', 
-    'Communication & Médias'
-  ];
-
-  const filteredProjects = selectedCategory === 'TOUS'
-    ? REAL_REFERENCES
-    : REAL_REFERENCES.filter(p => p.category.includes(selectedCategory) || selectedCategory.includes(p.category));
-
-  const activeProject = REAL_REFERENCES.find(p => p.youtubeId === selectedVideo);
+  const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
+  const { t } = useSite();
 
   return (
-    <section id="realisations" className="relative py-24 bg-[#060911] text-white border-b border-[#00ACC5]/20 overflow-hidden">
-      
-      {/* Background glow */}
-      <div className="absolute top-1/3 right-0 w-96 h-96 bg-[#00ACC5]/10 rounded-full filter blur-[140px] pointer-events-none" />
+    <section id="realisations" className="py-20 sm:py-24 bg-transparent text-gray-900 dark:text-white relative overflow-hidden transition-colors duration-300">
+      {/* Reflets de lumière ambiants */}
+      <div className="absolute top-1/4 -left-48 w-[500px] h-[500px] bg-[#00ACC5]/5 dark:bg-[#00ACC5]/10 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute bottom-1/4 -right-48 w-[550px] h-[550px] bg-[#1B3C67]/5 dark:bg-[#1B3C67]/15 rounded-full blur-[160px] pointer-events-none" />
 
+      {/* Conteneur principal */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 pb-8 border-b border-white/10">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00ACC5]/15 border border-[#00ACC5]/30 text-[#00ACC5] text-xs font-bold uppercase tracking-wider mb-4">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Références Officielles • 100% Réalisations Réelles</span>
-            </div>
-            
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
-              Nos Réalisations & Projets Phares <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-100 to-[#00ACC5]">
-                La Preuve par l’Image
-              </span>
-            </h2>
-
-            <p className="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
-              Découvrez les projets réels certifiés de <strong>FBCOM</strong> pour les ministères, 
-              les institutions publiques et les grandes marques au Maroc.
-            </p>
+        {/* En-tête de section */}
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-12 sm:mb-16"
+        >
+          <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#00ACC5] mb-2">
+            {t.projects.kicker}
           </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            {t.projects.title}
+          </h2>
+          <p className="text-slate-600 dark:text-slate-200 text-sm sm:text-base mt-2 max-w-xl leading-relaxed font-normal">
+            {t.projects.subtitle}
+          </p>
+        </motion.div>
 
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#00ACC5] hover:bg-[#1B3C68] text-white text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-[0_0_20px_rgba(0,172,197,0.4)]"
-          >
-            <span>Démarrer un projet</span>
-            <ChevronRight className="w-4 h-4" />
-          </Link>
-        </div>
+        {/* Lignes de projets */}
+        <div className="divide-y divide-slate-200/80 dark:divide-white/10">
+          {FBCOM_VIDEOS.map((project) => {
+            const isPlaying = activeProjectId === project.id;
 
-        {/* Category Filters */}
-        <div className="flex flex-wrap gap-2.5 mb-12">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-300 ${
-                selectedCategory === cat
-                  ? 'bg-[#00ACC5] text-white shadow-[0_0_15px_rgba(0,172,197,0.4)] scale-105'
-                  : 'bg-[#0D1526] text-slate-400 hover:text-white border border-white/10 hover:border-white/20'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {filteredProjects.map((proj) => (
-            <div
-              key={proj.id}
-              onClick={() => setSelectedVideo(proj.youtubeId)}
-              className="group cursor-pointer rounded-2xl bg-[#090F1C] border border-white/10 hover:border-[#00ACC5]/50 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-lg hover:shadow-[0_15px_30px_rgba(0,172,197,0.2)]"
-            >
-              <div>
-                {/* Thumbnail Preview with Play Icon */}
-                <div className="relative aspect-video w-full bg-black overflow-hidden">
-                  <Image
-                    src={`https://img.youtube.com/vi/${proj.youtubeId}/hqdefault.jpg`}
-                    alt={proj.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"
-                    unoptimized
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
+            return (
+              <motion.article
+                key={project.id}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-50px' }}
+                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                className="py-12 sm:py-16 first:pt-0 last:pb-0"
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                   
-                  {/* Play Button Overlay */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-12 h-12 rounded-full bg-[#00ACC5]/80 group-hover:bg-[#00ACC5] text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-all">
-                      <Play className="w-5 h-5 fill-current ml-0.5" />
+                  {/* Colonne gauche : Lecteur vidéo 16:9 */}
+                  <div className="lg:col-span-6">
+                    <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/90 dark:border-white/10 group shadow-lg dark:shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
+                      {isPlaying ? (
+                        <div className="relative w-full h-full">
+                          <iframe
+                            src={`https://www.youtube.com/embed/${project.youtubeId}?autoplay=1&rel=0&modestbranding=1&controls=1&showinfo=0&vq=hd1080`}
+                            title={project.title}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                            loading="lazy"
+                            className="w-full h-full border-0"
+                          />
+                          <button
+                            onClick={() => setActiveProjectId(null)}
+                            className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/85 hover:bg-[#00ACC5] text-white flex items-center justify-center transition-colors border border-white/20 backdrop-blur-md cursor-pointer"
+                            aria-label="Fermer la vidéo"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+                      ) : (
+                        <div
+                          onClick={() => setActiveProjectId(project.id)}
+                          className="relative w-full h-full cursor-pointer overflow-hidden"
+                          role="button"
+                          tabIndex={0}
+                          aria-label={`Lire la vidéo : ${project.title}`}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              setActiveProjectId(project.id);
+                            }
+                          }}
+                        >
+                          {/* Image de couverture */}
+                          <img
+                            src={project.poster}
+                            alt={project.title}
+                            loading="lazy"
+                            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                          />
+
+                          {/* Gradient Vignette */}
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent group-hover:via-black/5 transition-colors duration-300" />
+
+                          {/* Bouton de lecture */}
+                          <div className="absolute inset-0 flex items-center justify-center">
+                            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/25 backdrop-blur-md border border-white/40 flex items-center justify-center text-white shadow-xl group-hover:bg-[#00ACC5] group-hover:border-[#00ACC5] group-hover:scale-110 transition-all duration-300">
+                              <Play className="w-5 h-5 sm:w-6 sm:h-6 fill-white ml-0.5 text-white" />
+                            </div>
+                          </div>
+
+                          {/* Badge HD */}
+                          <div className="absolute bottom-3 right-3 pointer-events-none">
+                            <span className="px-2 py-0.5 rounded bg-black/75 backdrop-blur-md text-white text-[10px] font-medium border border-white/20">
+                              {t.projects.hdBadge}
+                            </span>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </div>
 
-                  {/* Year Tag */}
-                  <div className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md text-[10px] font-mono-tech font-bold text-cyan-300 border border-white/10">
-                    {proj.year}
+                  {/* Colonne droite : Textes nets et lisibles */}
+                  <div className="lg:col-span-6 flex flex-col justify-center space-y-3.5">
+                    
+                    {/* Header catégorie & client */}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs uppercase tracking-wider text-[#00ACC5] font-bold">
+                        {project.category}
+                      </span>
+                      <span className="text-slate-300 dark:text-slate-600 text-xs">•</span>
+                      <span className="text-xs text-slate-800 dark:text-slate-100 font-semibold">
+                        {project.client}
+                      </span>
+                      <span className="text-slate-300 dark:text-slate-600 text-xs">•</span>
+                      <span className="text-xs text-slate-500 dark:text-slate-300 font-mono">
+                        {project.year}
+                      </span>
+                    </div>
+
+                    {/* Titre du projet */}
+                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight leading-snug">
+                      {project.title}
+                    </h3>
+
+                    {/* Description */}
+                    <p className="text-sm sm:text-base text-slate-600 dark:text-slate-200 leading-relaxed font-normal">
+                      {project.description}
+                    </p>
+
+                    {/* Tags services */}
+                    {project.services && project.services.length > 0 && (
+                      <div className="pt-2">
+                        <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                          {project.services.map((service, sIdx) => (
+                            <span
+                              key={sIdx}
+                              className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-white/15"
+                            >
+                              {service}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
                   </div>
+
                 </div>
-
-                {/* Content */}
-                <div className="p-5">
-                  <span className="text-[10px] font-mono-tech text-[#00ACC5] uppercase font-bold tracking-wider block mb-1">
-                    {proj.category}
-                  </span>
-                  
-                  <h3 className="text-base font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug mb-2">
-                    {proj.title}
-                  </h3>
-
-                  <div className="flex items-center gap-1.5 text-xs text-slate-400 mb-3">
-                    <Building className="w-3.5 h-3.5 text-[#00ACC5] shrink-0" />
-                    <span className="truncate">{proj.client}</span>
-                  </div>
-
-                  <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">
-                    {proj.description}
-                  </p>
-                </div>
-              </div>
-
-              {/* Bottom Card Action */}
-              <div className="px-5 pb-5 pt-2 border-t border-white/5 flex items-center justify-between text-xs text-[#00ACC5] font-bold group-hover:text-white transition-colors">
-                <span>Visionner le projet</span>
-                <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-              </div>
-            </div>
-          ))}
+              </motion.article>
+            );
+          })}
         </div>
 
       </div>
-
-      {/* Video Modal Player */}
-      {selectedVideo && activeProject && (
-        <div 
-          className="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
-          onClick={() => setSelectedVideo(null)}
-        >
-          <div 
-            className="relative w-full max-w-4xl bg-[#090F1C] border border-[#00ACC5]/40 rounded-3xl overflow-hidden shadow-[0_25px_80px_rgba(0,172,197,0.3)] animate-in fade-in zoom-in-95 duration-200"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#060911]">
-              <div>
-                <span className="text-[10px] font-mono-tech text-[#00ACC5] uppercase font-bold tracking-wider">
-                  {activeProject.client} • {activeProject.year}
-                </span>
-                <h4 className="text-base sm:text-lg font-bold text-white">
-                  {activeProject.title}
-                </h4>
-              </div>
-              <button
-                onClick={() => setSelectedVideo(null)}
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Video Player */}
-            <div className="relative aspect-video w-full bg-black">
-              <iframe
-                src={`https://www.youtube.com/embed/${selectedVideo}?autoplay=1&rel=0`}
-                title={activeProject.title}
-                className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-
-            {/* Modal Description Footer */}
-            <div className="p-6 bg-[#090F1C] border-t border-white/10">
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                {activeProject.description}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
-
     </section>
   );
 }

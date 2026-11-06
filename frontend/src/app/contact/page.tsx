@@ -4,18 +4,18 @@ import React, { useState } from 'react';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { api } from '@/lib/api';
-import { 
-  Mail, Phone, MapPin, Send, CheckCircle2, 
-  Sparkles, MessageSquare 
-} from 'lucide-react';
+import { Mail, MapPin, Send, CheckCircle2, Building2 } from 'lucide-react';
+import { useSite } from '@/context/SiteContext';
 
 export default function ContactPage() {
+  const { t } = useSite();
+
   const [formData, setFormData] = useState({
     full_name: '',
     company: '',
     email: '',
     phone: '',
-    subject: 'Production Audiovisuelle',
+    subject: 'Demande de renseignement / Devis',
     message: '',
   });
 
@@ -32,59 +32,65 @@ export default function ContactPage() {
       const res = await api.submitContact(formData);
       if (res.success) setSubmitted(true);
     } catch {
-      setErrorMsg('Erreur lors de l’envoi. Veuillez réessayer ou nous joindre sur WhatsApp.');
+      setErrorMsg(t.contactPage.errorMsg);
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#060911] text-[#E2E8F0] flex flex-col">
+    <div className="min-h-screen bg-transparent text-gray-900 dark:text-white flex flex-col transition-colors duration-300">
       <Navbar />
 
       <main className="flex-1 pt-32 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00ACC5]/15 border border-[#00ACC5]/30 text-[#00ACC5] text-xs font-bold uppercase tracking-wider mb-6">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Contact Direct • FBCOM SARL AU</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-6xl font-black text-white tracking-tight mb-4">
-            Parlons de Votre Projet
+        <div className="mb-12">
+          <div className="section-bullet mb-3">{t.contactPage.kicker}</div>
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-4">
+            {t.contactPage.title}
           </h1>
-
-          <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Notre direction et nos chefs de projets vous accompagnent de la conception à la réalisation.
+          <p className="text-slate-600 dark:text-slate-200 text-sm sm:text-base max-w-2xl font-normal leading-relaxed">
+            {t.contactPage.subtitle}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 items-start">
-          
-          {/* Left Cards */}
-          <div className="space-y-4">
-            <div className="p-6 rounded-2xl bg-[#090F1C] border border-white/10 hover:border-[#00ACC5]/40 transition-colors">
-              <div className="w-10 h-10 rounded-xl bg-[#00ACC5]/20 text-[#00ACC5] flex items-center justify-center mb-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+          <div className="space-y-6">
+            {/* Siège social */}
+            <div className="p-6 rounded-2xl bg-gray-50 dark:bg-[#0B111E] border border-gray-200 dark:border-white/10">
+              <div className="w-10 h-10 rounded-full bg-[#00ACC5] text-white flex items-center justify-center mb-4">
                 <MapPin className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-white text-base mb-1">Siège & Studio</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">Casablanca, Maroc</p>
+              <h3 className="font-bold text-gray-900 dark:text-white text-base mb-1">{t.contactPage.hqTitle}</h3>
+              <p className="text-xs text-slate-600 dark:text-slate-200 leading-relaxed font-normal">
+                {t.contactPage.hqAddress}
+              </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#090F1C] border border-white/10 hover:border-[#00ACC5]/40 transition-colors">
-              <div className="w-10 h-10 rounded-xl bg-[#00ACC5]/20 text-[#00ACC5] flex items-center justify-center mb-4">
-                <Phone className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-white text-base mb-1">Téléphone</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">+212 5 22 00 00 00</p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#090F1C] border border-white/10 hover:border-[#00ACC5]/40 transition-colors">
-              <div className="w-10 h-10 rounded-xl bg-[#00ACC5]/20 text-[#00ACC5] flex items-center justify-center mb-4">
+            {/* Email */}
+            <div className="p-6 rounded-2xl bg-gray-50 dark:bg-[#0B111E] border border-gray-200 dark:border-white/10">
+              <div className="w-10 h-10 rounded-full bg-[#00ACC5] text-white flex items-center justify-center mb-4">
                 <Mail className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-white text-base mb-1">Email Officiel</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">contact@fbcom.ma</p>
+              <h3 className="font-bold text-gray-900 dark:text-white text-base mb-1">{t.contactPage.emailTitle}</h3>
+              <a href="mailto:contact@fbcom.ma" className="text-xs text-[#00ACC5] hover:underline font-bold">
+                contact@fbcom.ma
+              </a>
+              <p className="text-[11px] text-slate-500 dark:text-slate-300 mt-1 font-medium">{t.contactPage.emailSub}</p>
+            </div>
+
+            {/* Identité légale */}
+            <div className="p-6 rounded-2xl bg-gray-50 dark:bg-[#0B111E] border border-gray-200 dark:border-white/10">
+              <div className="w-10 h-10 rounded-full bg-[#00ACC5] text-white flex items-center justify-center mb-4">
+                <Building2 className="w-5 h-5" />
+              </div>
+              <h3 className="font-bold text-gray-900 dark:text-white text-base mb-1">{t.contactPage.legalTitle}</h3>
+              <p className="text-xs text-slate-600 dark:text-slate-200 leading-relaxed font-normal">
+                {t.contactPage.legalDesc}
+              </p>
+              <div className="mt-2 text-xs italic text-[#00ACC5] font-semibold">
+                {t.contactPage.legalSlogan}
+              </div>
             </div>
 
             <a
@@ -103,113 +109,97 @@ export default function ContactPage() {
             </a>
           </div>
 
-          {/* Right Form Card */}
-          <div className="lg:col-span-2 p-8 sm:p-10 rounded-3xl cinema-glass border border-[#00ACC5]/30">
+          <div className="lg:col-span-2 p-8 sm:p-10 rounded-3xl bg-gray-50 dark:bg-[#0B111E] border border-gray-200 dark:border-white/10">
             {submitted ? (
               <div className="text-center py-16 space-y-4">
                 <div className="w-16 h-16 rounded-full bg-[#00ACC5] text-white flex items-center justify-center mx-auto shadow-[0_0_25px_#00ACC5]">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="text-2xl font-bold text-white">Message Reçu avec Succès !</h3>
-                <p className="text-sm text-slate-300 max-w-md mx-auto">
-                  Merci d’avoir contacté FBCOM. Notre équipe traitera votre demande et reviendra vers vous sous 24h.
+                <h3 className="text-2xl font-bold text-gray-900 dark:text-white">{t.contactPage.successTitle}</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-200 max-w-md mx-auto font-normal">
+                  {t.contactPage.successDesc}
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <h3 className="text-xl font-bold text-white mb-2">Transmettez-nous votre brief ou question</h3>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{t.contactPage.formTitle}</h3>
 
                 {errorMsg && (
-                  <div className="p-3 rounded-lg bg-red-950/50 text-red-400 text-xs border border-red-500/30">
+                  <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-300 text-xs border border-red-200 dark:border-red-800">
                     {errorMsg}
                   </div>
                 )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-mono-tech text-slate-400 mb-1">Nom Complet *</label>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 uppercase mb-1">{t.contactPage.formName}</label>
                     <input
                       type="text"
                       required
                       value={formData.full_name}
-                      onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#060911] border border-white/10 text-white text-sm focus:border-[#00ACC5] focus:outline-none transition-colors"
-                      placeholder="Ex: Mohammed Alami"
+                      onChange={e => setFormData({ ...formData, full_name: e.target.value })}
+                      className="w-full bg-white dark:bg-[#06080F] text-slate-900 dark:text-white border border-gray-300 dark:border-white/15 rounded-xl p-3 text-sm focus:outline-none focus:border-[#00ACC5]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono-tech text-slate-400 mb-1">Organisme / Entreprise</label>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 uppercase mb-1">{t.contactPage.formCompany}</label>
                     <input
                       type="text"
                       value={formData.company}
-                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#060911] border border-white/10 text-white text-sm focus:border-[#00ACC5] focus:outline-none transition-colors"
-                      placeholder="Ex: Ministère, Entreprise SA..."
+                      onChange={e => setFormData({ ...formData, company: e.target.value })}
+                      className="w-full bg-white dark:bg-[#06080F] text-slate-900 dark:text-white border border-gray-300 dark:border-white/15 rounded-xl p-3 text-sm focus:outline-none focus:border-[#00ACC5]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-mono-tech text-slate-400 mb-1">Email *</label>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 uppercase mb-1">{t.contactPage.formEmail}</label>
                     <input
                       type="email"
                       required
                       value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#060911] border border-white/10 text-white text-sm focus:border-[#00ACC5] focus:outline-none transition-colors"
-                      placeholder="m.alami@domaine.ma"
+                      onChange={e => setFormData({ ...formData, email: e.target.value })}
+                      className="w-full bg-white dark:bg-[#06080F] text-slate-900 dark:text-white border border-gray-300 dark:border-white/15 rounded-xl p-3 text-sm focus:outline-none focus:border-[#00ACC5]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono-tech text-slate-400 mb-1">Téléphone</label>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 uppercase mb-1">{t.contactPage.formPhone}</label>
                     <input
                       type="tel"
                       value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#060911] border border-white/10 text-white text-sm focus:border-[#00ACC5] focus:outline-none transition-colors"
-                      placeholder="+212 6 XX XX XX XX"
+                      onChange={e => setFormData({ ...formData, phone: e.target.value })}
+                      className="w-full bg-white dark:bg-[#06080F] text-slate-900 dark:text-white border border-gray-300 dark:border-white/15 rounded-xl p-3 text-sm focus:outline-none focus:border-[#00ACC5]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono-tech text-slate-400 mb-1">Domaine d’Intervention Concerne</label>
-                  <select
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 uppercase mb-1">{t.contactPage.formSubject}</label>
+                  <input
+                    type="text"
+                    required
                     value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-[#060911] border border-white/10 text-white text-sm focus:border-[#00ACC5] focus:outline-none transition-colors"
-                  >
-                    <option value="Production Audiovisuelle">Production Audiovisuelle, 3D & Motion Design</option>
-                    <option value="Événementiel">Événementiel & Organisation de Manifestations</option>
-                    <option value="Stands & Espaces">Aménagement & Équipement de Stands</option>
-                    <option value="Communication Institutionnelle">Communication Institutionnelle & Digitale</option>
-                    <option value="Design Graphique">Design Graphique & Signalétique Print</option>
-                    <option value="Autre Demande">Autre Demande Spécifique</option>
-                  </select>
+                    onChange={e => setFormData({ ...formData, subject: e.target.value })}
+                    className="w-full bg-white dark:bg-[#06080F] text-slate-900 dark:text-white border border-gray-300 dark:border-white/15 rounded-xl p-3 text-sm focus:outline-none focus:border-[#00ACC5]"
+                  />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono-tech text-slate-400 mb-1">Votre Message / Détails du Projet *</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 uppercase mb-1">{t.contactPage.formMessage}</label>
                   <textarea
                     required
                     rows={4}
                     value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-[#060911] border border-white/10 text-white text-sm focus:border-[#00ACC5] focus:outline-none transition-colors"
-                    placeholder="Décrivez votre besoin, dates de l’événement, objectifs..."
+                    onChange={e => setFormData({ ...formData, message: e.target.value })}
+                    className="w-full bg-white dark:bg-[#06080F] text-slate-900 dark:text-white border border-gray-300 dark:border-white/15 rounded-xl p-3 text-sm focus:outline-none focus:border-[#00ACC5] resize-none"
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full py-4 rounded-xl bg-[#00ACC5] hover:bg-[#1B3C68] text-white font-bold text-sm uppercase tracking-wider transition-all duration-300 shadow-[0_0_25px_rgba(0,172,197,0.4)] hover:scale-[1.01] flex items-center justify-center gap-2 group disabled:opacity-50"
-                >
-                  <Send className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  <span>{isSubmitting ? 'Envoi en cours...' : 'Envoyer le Message'}</span>
+                <button type="submit" disabled={isSubmitting} className="btn-framek-primary mt-2 cursor-pointer">
+                  {isSubmitting ? <span>{t.contactPage.formSending}</span> : <><span>{t.contactPage.formSend}</span><Send className="w-4 h-4" /></>}
                 </button>
               </form>
             )}
